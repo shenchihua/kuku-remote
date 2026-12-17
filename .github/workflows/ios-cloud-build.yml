@@ -13,8 +13,8 @@ permissions:
 jobs:
   build-ios:
     name: iOS / iPadOS arm64 unsigned IPA
-    runs-on: macos-latest
-    timeout-minutes: 90
+    runs-on: macos-15-intel
+    timeout-minutes: 120
     env:
       KUKU_SOURCE_URL: https://aka.doubaocdn.com/s/N3KAMN8T3i
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
@@ -68,7 +68,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud
+          key: ios-arm64-cloud-intel
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
