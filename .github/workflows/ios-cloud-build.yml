@@ -1,0 +1,97 @@
+name: Build iOS unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ios-cloud-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: iOS / iPadOS arm64 unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      KUKU_SOURCE_URL: https://aka.doubaocdn.com/s/N3KAMN8T3i
+      SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
+      IPHONEOS_DEPLOYMENT_TARGET: "14.0"
+    steps:
+      - name: Download modified KuKu Remote source
+        run: |
+          set -euo pipefail
+          SRC_DIR="$RUNNER_TEMP/kuku-remote"
+          rm -rf "$SRC_DIR"
+          mkdir -p "$SRC_DIR"
+          curl -fL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/kuku-src.tar.gz" "$KUKU_SOURCE_URL"
+          tar -xzf "$RUNNER_TEMP/kuku-src.tar.gz" -C "$SRC_DIR"
+          echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
+
+      - name: Prepare vendored crates and scrcpy resource
+        run: |
+          set -euo pipefail
+          cd "$SRC_DIR"
+          mkdir -p vendor backend/resources
+
+          git init vendor/kuku-core
+          git -C vendor/kuku-core remote add origin https://github.com/kukuvm/kuku-core.git
+          git -C vendor/kuku-core fetch --depth 1 origin e339396054690690e68e4c3e34ddb44daf6ebe33
+          git -C vendor/kuku-core checkout --detach FETCH_HEAD
+
+          git init vendor/kuku-apk
+          git -C vendor/kuku-apk remote add origin https://github.com/kukuvm/kuku-apk.git
+          git -C vendor/kuku-apk fetch --depth 1 origin eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d
+          git -C vendor/kuku-apk checkout --detach FETCH_HEAD
+
+          git init vendor/cpui
+          git -C vendor/cpui remote add origin https://github.com/DEEIX-AI/cpui.git
+          git -C vendor/cpui fetch --depth 1 origin c226de1988683fc61b17eb7cc11edf9f394e08c5
+          git -C vendor/cpui checkout --detach FETCH_HEAD
+
+          curl -fL --retry 4 --retry-delay 5 -o backend/resources/scrcpy-server-v5.1 "$SCRCPY_SERVER_URL"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "${{ runner.temp }}/kuku-remote -> target"
+          key: ios-arm64-cloud
+
+      - name: Build frontend
+        working-directory: ${{ runner.temp }}/kuku-remote
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Build iOS arm64 static library and unsigned IPA
+        working-directory: ${{ runner.temp }}/kuku-remote
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol
+          bash scripts/package-ios-ipa.sh out/KuKu-Remote-ios-arm64-unsigned.ipa
+          shasum -a 256 out/KuKu-Remote-ios-arm64-unsigned.ipa > out/KuKu-Remote-ios-arm64-unsigned.ipa.sha256
+          ls -lh out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KuKu-Remote-ios-arm64-unsigned
+          path: |
+            ${{ runner.temp }}/kuku-remote/out/KuKu-Remote-ios-arm64-unsigned.ipa
+            ${{ runner.temp }}/kuku-remote/out/KuKu-Remote-ios-arm64-unsigned.ipa.sha256
+          if-no-files-found: error
+          retention-days: 30
