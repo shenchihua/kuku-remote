@@ -16,7 +16,7 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 120
     env:
-      KUKU_SOURCE_URL: https://aka.doubaocdn.com/s/N3KAMN8T3i
+      KUKU_SOURCE_URL: https://aka.doubaocdn.com/s/q1efzZpJkS
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
     steps:
