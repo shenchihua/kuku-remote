@@ -1,0 +1,40 @@
+name: Publish IPA Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-ipa.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download compiled IPA from the successful iOS build
+        uses: actions/download-artifact@v4
+        with:
+          name: KuKu-Remote-ios-arm64-unsigned
+          path: dist
+          run-id: 50843519785
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+      - name: List artifacts
+        run: ls -lh dist
+      - name: Create public release with IPA
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: uk-remote-ios-2026-12-22
+          name: UK Remote iOS unsigned IPA (2026-12-22)
+          body: |
+            Unsigned arm64 IPA built by GitHub Actions on macOS for direct control testing.
+            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/50843519785
+            Install with AltStore / TrollStore / Sideloadly, then re-sign with your own certificate.
+          files: dist/*
+          draft: false
+          prerelease: false
+          make_latest: true
