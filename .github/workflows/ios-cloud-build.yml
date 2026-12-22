@@ -1,4 +1,4 @@
-# build-rev: 2026-12-22-v6-ui-net-3
+# build-rev: 2026-12-22-v6-ui-net-4
 name: Build iOS unsigned IPA
 
 on:
@@ -30,7 +30,7 @@ jobs:
           mkdir -p "$SRC_DIR"
           git -C "$SRC_DIR" init
           git -C "$SRC_DIR" remote add origin https://github.com/kukuvm/kuku-remote.git
-          git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" || git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" || git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT"
+          for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
           curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$KUKU_OVERLAY_URL"
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
@@ -44,17 +44,17 @@ jobs:
 
           git init vendor/kuku-core
           git -C vendor/kuku-core remote add origin https://github.com/kukuvm/kuku-core.git
-          git -C vendor/kuku-core fetch --depth 1 origin e339396054690690e68e4c3e34ddb44daf6ebe33
+          for i in 1 2 3 4; do git -C vendor/kuku-core fetch --depth 1 origin e339396054690690e68e4c3e34ddb44daf6ebe33 && break || sleep 4; done
           git -C vendor/kuku-core checkout --detach FETCH_HEAD
 
           git init vendor/kuku-apk
           git -C vendor/kuku-apk remote add origin https://github.com/kukuvm/kuku-apk.git
-          git -C vendor/kuku-apk fetch --depth 1 origin eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d
+          for i in 1 2 3 4; do git -C vendor/kuku-apk fetch --depth 1 origin eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d && break || sleep 4; done
           git -C vendor/kuku-apk checkout --detach FETCH_HEAD
 
           git init vendor/cpui
           git -C vendor/cpui remote add origin https://github.com/DEEIX-AI/cpui.git
-          git -C vendor/cpui fetch --depth 1 origin c226de1988683fc61b17eb7cc11edf9f394e08c5
+          for i in 1 2 3 4; do git -C vendor/cpui fetch --depth 1 origin c226de1988683fc61b17eb7cc11edf9f394e08c5 && break || sleep 4; done
           git -C vendor/cpui checkout --detach FETCH_HEAD
 
           curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o backend/resources/scrcpy-server-v5.1 "$SCRCPY_SERVER_URL"
