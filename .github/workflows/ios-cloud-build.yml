@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://aka.doubaocdn.com/s/Uss7BK0uuW
+      KUKU_OVERLAY_URL: https://aka.doubaocdn.com/s/cjqzXi2E4U
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
     steps:
@@ -90,15 +90,17 @@ jobs:
           set -euo pipefail
           mkdir -p out
           cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol
-          bash scripts/package-ios-ipa.sh out/KuKu-Remote-ios-arm64-unsigned.ipa
-          shasum -a 256 out/KuKu-Remote-ios-arm64-unsigned.ipa > out/KuKu-Remote-ios-arm64-unsigned.ipa.sha256
+          bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa
+          shasum -a 256 out/UK-Remote-ios-arm64-unsigned.ipa > out/UK-Remote-ios-arm64-unsigned.ipa.sha256
           ls -lh out/
+          echo "=== IPA contents check ==="
+          unzip -l out/UK-Remote-ios-arm64-unsigned.ipa | grep -E "AppIcon|Info.plist" | head -20 || true
 
       - uses: actions/upload-artifact@v4
         with:
-          name: KuKu-Remote-ios-arm64-unsigned
+          name: UK-Remote-ios-arm64-unsigned
           path: |
-            ${{ runner.temp }}/kuku-remote/out/KuKu-Remote-ios-arm64-unsigned.ipa
-            ${{ runner.temp }}/kuku-remote/out/KuKu-Remote-ios-arm64-unsigned.ipa.sha256
+            ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
+            ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
           if-no-files-found: error
           retention-days: 30
