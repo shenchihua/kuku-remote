@@ -1,4 +1,4 @@
-# build-rev: 2026-12-22-v6-ui-net-4
+# build-rev: 2026-12-22-v6-ui-net-5
 name: Build iOS unsigned IPA
 
 on:
@@ -18,13 +18,14 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://api.chiss.vip/downloads/kuku-overlay-v6.tar.gz
+      KUKU_OVERLAY_URL: https://uk-account.chiss.workers.dev/downloads/kuku-overlay-v6.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
     steps:
       - name: Download KuKu Remote source and overlay
         run: |
           set -euo pipefail
+          echo "[1/4] fetch upstream $KUKU_UPSTREAM_COMMIT"
           SRC_DIR="$RUNNER_TEMP/kuku-remote"
           rm -rf "$SRC_DIR"
           mkdir -p "$SRC_DIR"
@@ -32,8 +33,28 @@ jobs:
           git -C "$SRC_DIR" remote add origin https://github.com/kukuvm/kuku-remote.git
           for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
-          curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$KUKU_OVERLAY_URL"
+          echo "[2/4] download overlay"
+          downloaded=0
+          for url in \
+            "https://uk-account.chiss.workers.dev/downloads/kuku-overlay-v6.tar.gz" \
+            "https://api.chiss.vip/downloads/kuku-overlay-v6.tar.gz" \
+            "https://chiss.vip/downloads/kuku-overlay-v6.tar.gz"; do
+            echo "Trying overlay: $url"
+            rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
+            if curl -fL --retry 3 --retry-all-errors --retry-delay 3 --connect-timeout 15 --max-time 180 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
+              downloaded=1
+              echo "Overlay OK from: $url"
+              break
+            fi
+            echo "::warning::overlay download failed from $url"
+          done
+          if [ "$downloaded" != "1" ]; then
+            echo "::error::all overlay URLs failed"
+            exit 1
+          fi
+          echo "[3/4] extract overlay ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
+          echo "[4/4] done"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
       - name: Prepare vendored crates and scrcpy resource
