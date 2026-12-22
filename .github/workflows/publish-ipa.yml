@@ -20,7 +20,7 @@ jobs:
         with:
           name: UK-Remote-ios-arm64-unsigned
           path: dist
-          run-id: 50971671811
+          run-id: 51004693694
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
       - name: List artifacts
@@ -28,12 +28,12 @@ jobs:
       - name: Create public release with IPA
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: uk-remote-ios-2026-12-22-v3
-          name: UK远程 iOS unsigned IPA (2026-12-22 v3)
+          tag_name: uk-remote-ios-2026-12-22-v4
+          name: UK远程 iOS unsigned IPA (2026-12-22 v4)
           body: |
             Unsigned arm64 IPA built by GitHub Actions on macOS for UK Remote direct control testing.
-            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/50971671811
-            Includes UK app name/icon, iPhone native model info, 9-digit device ID, rooms, screen wall thumbnails, cross-network direct control and Apple-style mobile UI.
+            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/51004693694
+            Includes correct iPhone model / iOS version reporting, desktop emulator discovery for the mobile screen wall and Together rooms, compact Apple-style mobile UI, graphic-only layout chooser, portrait phone / landscape PC tiles, computer list-or-thumbnail switch, and removal of this phone from the device list.
             Install with AltStore / TrollStore / Sideloadly, then re-sign with your own certificate.
           files: dist/*
           draft: false
