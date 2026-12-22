@@ -1,4 +1,4 @@
-# build-rev: 2026-12-22-v10-quality-screen
+# build-rev: 2026-12-22-v10b-quality-screen
 name: Build iOS unsigned IPA
 
 on:
