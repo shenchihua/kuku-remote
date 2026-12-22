@@ -20,7 +20,7 @@ jobs:
         with:
           name: UK-Remote-ios-arm64-unsigned
           path: dist
-          run-id: 51019093956
+          run-id: 51066516287
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
       - name: List artifacts
@@ -28,13 +28,12 @@ jobs:
       - name: Create public release with IPA
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: uk-remote-ios-2026-12-22-v5
-          name: UK远程 iOS unsigned IPA (2026-12-22 v5)
+          tag_name: uk-remote-ios-2026-12-22-v8
+          name: UK远程 iOS unsigned IPA (2026-12-22 v8)
           body: |
             Unsigned arm64 IPA built by GitHub Actions on macOS for UK Remote direct control testing.
-            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/51019093956
-            Includes mobile V2 Apple-style compact UI, live desktop / emulator preview wall, emulator discovery before connecting, account-device emulator join to wall and Together rooms, correct iPhone model / real iOS version reporting, and exclusion of the phone itself from the device list.
-            Install with AltStore / TrollStore / Sideloadly, then re-sign with your own certificate.
+            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/51066516287
+            Includes mobile V2 Apple-style UI, screen-wall multi-dot action menu (PC: rename/reboot; running emulator: stop/restart/rename/settings; stopped emulator: center power-on button + delete/rename/settings), powered-off emulator instances shown on the wall, emulator CPU/memory/resolution settings, WAN/NAT-PMP endpoint discovery with WAN-first 5G connection fallback, and prior UI/network improvements.
           files: dist/*
           draft: false
           prerelease: false
