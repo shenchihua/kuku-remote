@@ -1,4 +1,4 @@
-# build-rev: 2026-12-22-v6-ui-net-5
+# build-rev: 2026-12-22-v6-ui-net-6
 name: Build iOS unsigned IPA
 
 on:
@@ -25,6 +25,7 @@ jobs:
       - name: Download KuKu Remote source and overlay
         run: |
           set -euo pipefail
+          trap 'rc=$?; echo "::error::STEP2_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
           echo "[1/4] fetch upstream $KUKU_UPSTREAM_COMMIT"
           SRC_DIR="$RUNNER_TEMP/kuku-remote"
           rm -rf "$SRC_DIR"
@@ -60,7 +61,10 @@ jobs:
       - name: Prepare vendored crates and scrcpy resource
         run: |
           set -euo pipefail
+          trap 'rc=$?; echo "::error::STEP3_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
           cd "$SRC_DIR"
+          echo "[step3] start cwd=$(pwd)"
+          ls -ld vendor 2>&1 || true
           mkdir -p vendor backend/resources
 
           git init vendor/kuku-core
