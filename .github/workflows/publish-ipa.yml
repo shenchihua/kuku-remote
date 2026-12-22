@@ -20,7 +20,7 @@ jobs:
         with:
           name: UK-Remote-ios-arm64-unsigned
           path: dist
-          run-id: 51122672753
+          run-id: 51138512760
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
       - name: List artifacts
@@ -28,12 +28,12 @@ jobs:
       - name: Create public release with IPA
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: uk-remote-ios-2026-12-23-v11
-          name: UK远程 iOS unsigned IPA (2026-12-23 v11)
+          tag_name: uk-remote-ios-2026-12-23-v12
+          name: UK远程 iOS unsigned IPA (2026-12-23 v12)
           body: |
             Unsigned arm64 IPA built by GitHub Actions on macOS for UK Remote direct control testing.
-            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/51122672753
-            Low-latency touch/video update: removes touch-move rAF batching, lowers WSS pointer/wheel coalescing to 4/2ms, adapts reorder window to RTT, throttles keyframe PLI requests, and lets manual FPS bypass relay 30/60 caps up to 120fps.
+            Build run: https://github.com/shenchihua/kuku-remote/actions/runs/51138512760
+            Mobile UI update: unified 4-tab floating capsule navigation (我的设备/远程协助/一起玩/我的), attachment-style remote assistance page with partner ID + dynamic/custom password direct connect, screen-wall filter chips with device/gamepad icons, and add-emulator picker.
           files: dist/*
           draft: false
           prerelease: false
