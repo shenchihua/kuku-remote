@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://aka.doubaocdn.com/s/tUH8Su4hlU
+      KUKU_OVERLAY_URL: https://chiss.vip/downloads/kuku-overlay-v6.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
     steps:
@@ -31,7 +31,7 @@ jobs:
           git -C "$SRC_DIR" remote add origin https://github.com/kukuvm/kuku-remote.git
           git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" || git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" || git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT"
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
-          curl -fL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$KUKU_OVERLAY_URL"
+          curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$KUKU_OVERLAY_URL"
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
@@ -56,7 +56,7 @@ jobs:
           git -C vendor/cpui fetch --depth 1 origin c226de1988683fc61b17eb7cc11edf9f394e08c5
           git -C vendor/cpui checkout --detach FETCH_HEAD
 
-          curl -fL --retry 4 --retry-delay 5 -o backend/resources/scrcpy-server-v5.1 "$SCRCPY_SERVER_URL"
+          curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o backend/resources/scrcpy-server-v5.1 "$SCRCPY_SERVER_URL"
 
       - uses: pnpm/action-setup@v4
         with:
