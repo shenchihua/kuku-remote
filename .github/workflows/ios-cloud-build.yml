@@ -1,4 +1,4 @@
-# build-rev: 2026-12-22-v6-ui-net-6
+# build-rev: 2026-12-22-v6-ui-net-7
 name: Build iOS unsigned IPA
 
 on:
@@ -54,7 +54,11 @@ jobs:
             exit 1
           fi
           echo "[3/4] extract overlay ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
-          tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
+          if ! tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR" 2>"$RUNNER_TEMP/tar.err"; then
+            tmsg=$(head -c 1800 "$RUNNER_TEMP/tar.err" | tr '\n' '|')
+            echo "::error::TAR_EXTRACT_ERR $tmsg"
+            exit 1
+          fi
           echo "[4/4] done"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
