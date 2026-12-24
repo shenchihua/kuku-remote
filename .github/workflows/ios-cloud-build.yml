@@ -1,4 +1,4 @@
-# build-rev: 2026-12-24-v16-emu-fullfps-navbar-udp
+# build-rev: 2026-12-24-v17-emu-fullfps-navbar-udp
 name: Build iOS unsigned IPA
 
 on:
@@ -67,25 +67,34 @@ jobs:
           trap 'rc=$?; echo "::error::STEP3_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
           cd "$SRC_DIR"
           echo "[step3] start cwd=$(pwd)"
-          ls -ld vendor 2>&1 || true
           mkdir -p vendor backend/resources
 
-          git init vendor/kuku-core
-          git -C vendor/kuku-core remote add origin https://github.com/kukuvm/kuku-core.git
-          for i in 1 2 3 4; do git -C vendor/kuku-core fetch --depth 1 origin e339396054690690e68e4c3e34ddb44daf6ebe33 && break || sleep 4; done
-          git -C vendor/kuku-core checkout --detach FETCH_HEAD
+          fetch_vendor() {
+            local dir="$1" url="$2" sha="$3"
+            if [ -d "$dir/.git" ] && git -C "$dir" rev-parse --verify "$sha^{commit}" >/dev/null 2>&1; then
+              echo "[vendor] $dir already at $sha, skip"
+              return 0
+            fi
+            rm -rf "$dir"
+            mkdir -p "$dir"
+            git init "$dir"
+            git -C "$dir" remote add origin "$url" 2>/dev/null || git -C "$dir" remote set-url origin "$url"
+            for i in 1 2 3 4; do git -C "$dir" fetch --depth 1 origin "$sha" && break || sleep 4; done
+            git -C "$dir" checkout --detach FETCH_HEAD
+          }
 
-          git init vendor/kuku-apk
-          git -C vendor/kuku-apk remote add origin https://github.com/kukuvm/kuku-apk.git
-          for i in 1 2 3 4; do git -C vendor/kuku-apk fetch --depth 1 origin eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d && break || sleep 4; done
-          git -C vendor/kuku-apk checkout --detach FETCH_HEAD
+          fetch_vendor vendor/kuku-core https://github.com/kukuvm/kuku-core.git e339396054690690e68e4c3e34ddb44daf6ebe33
+          fetch_vendor vendor/kuku-apk https://github.com/kukuvm/kuku-apk.git eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d
+          fetch_vendor vendor/cpui https://github.com/DEEIX-AI/cpui.git c226de1988683fc61b17eb7cc11edf9f394e08c5
 
-          git init vendor/cpui
-          git -C vendor/cpui remote add origin https://github.com/DEEIX-AI/cpui.git
-          for i in 1 2 3 4; do git -C vendor/cpui fetch --depth 1 origin c226de1988683fc61b17eb7cc11edf9f394e08c5 && break || sleep 4; done
-          git -C vendor/cpui checkout --detach FETCH_HEAD
-
-          curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o backend/resources/scrcpy-server-v5.1 "$SCRCPY_SERVER_URL"
+          SCRCPY="backend/resources/scrcpy-server-v5.1"
+          if [ -s "$SCRCPY" ]; then
+            echo "[scrcpy] bundled in overlay ($(wc -c < "$SCRCPY") bytes), skip download"
+          else
+            echo "[scrcpy] not bundled, downloading from $SCRCPY_SERVER_URL"
+            curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o "$SCRCPY" "$SCRCPY_SERVER_URL" \
+              || { echo "::error::scrcpy download failed and no bundled copy"; exit 1; }
+          fi
 
       - uses: pnpm/action-setup@v4
         with:
@@ -102,7 +111,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-intel-v16
+          key: ios-arm64-cloud-intel-v17
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -114,7 +123,6 @@ jobs:
           pnpm run build
           echo "=== build tag check ==="
           grep -ro "ukm2-build-tag" dist/ | head -3 || true
-          grep -ro "v22" dist/assets/*.js | head -3 || true
 
       - name: Build iOS arm64 static library and unsigned IPA
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -131,7 +139,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v16
+          name: UK-Remote-ios-arm64-unsigned-v17
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
