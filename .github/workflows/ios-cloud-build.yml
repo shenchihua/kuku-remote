@@ -1,4 +1,4 @@
-# build-rev: 2026-12-24-v18-emu-fullfps-navbar-udp-ui
+# build-rev: 2026-12-24-v19-emu-fullfps-navbar-udp-ui-release
 name: Build iOS unsigned IPA
 
 on:
@@ -9,7 +9,7 @@ on:
       - ".github/workflows/ios-cloud-build.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-ios:
@@ -21,12 +21,12 @@ jobs:
       KUKU_OVERLAY_URL: https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
+      RELEASE_TAG: ios-latest
     steps:
       - name: Download KuKu Remote source and overlay
         run: |
           set -euo pipefail
           trap 'rc=$?; echo "::error::STEP2_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
-          echo "[1/4] fetch upstream $KUKU_UPSTREAM_COMMIT"
           SRC_DIR="$RUNNER_TEMP/kuku-remote"
           rm -rf "$SRC_DIR"
           mkdir -p "$SRC_DIR"
@@ -34,7 +34,6 @@ jobs:
           git -C "$SRC_DIR" remote add origin https://github.com/kukuvm/kuku-remote.git
           for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
-          echo "[2/4] download overlay"
           downloaded=0
           for url in \
             "https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz" \
@@ -48,18 +47,11 @@ jobs:
             fi
             echo "::warning::overlay download failed from $url"
           done
-          if [ "$downloaded" != "1" ]; then
-            echo "::error::all overlay URLs failed"
-            exit 1
-          fi
-          echo "[3/4] extract overlay ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
-          if ! tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR" 2>"$RUNNER_TEMP/tar.err"; then
-            tmsg=$(head -c 1800 "$RUNNER_TEMP/tar.err" | tr '\n' '|')
-            echo "::error::TAR_EXTRACT_ERR $tmsg"
-            exit 1
-          fi
-          echo "[verify] transport row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
-          echo "[4/4] done"
+          [ "$downloaded" = "1" ] || { echo "::error::all overlay URLs failed"; exit 1; }
+          tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
+          echo "[verify] ipv6 row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
+          echo "[verify] build tag css: $(grep -c 'ukm2-build-tag' src/styles.css || true)"
+          echo "[verify] ime reopen removed: $(grep -c 'kr-kuku-ime-reopen' src/components/MobileKeyboardDock.tsx || true)"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
       - name: Prepare vendored crates and scrcpy resource
@@ -67,7 +59,6 @@ jobs:
           set -euo pipefail
           trap 'rc=$?; echo "::error::STEP3_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
           cd "$SRC_DIR"
-          echo "[step3] start cwd=$(pwd)"
           mkdir -p vendor backend/resources
 
           fetch_vendor() {
@@ -118,11 +109,8 @@ jobs:
         working-directory: ${{ runner.temp }}/kuku-remote
         run: |
           set -euo pipefail
-          node -v
-          pnpm -v
           pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
           pnpm run build
-          echo "=== build tag check ==="
           grep -ro "ukm2-build-tag" dist/ | head -3 || true
 
       - name: Build iOS arm64 static library and unsigned IPA
@@ -134,6 +122,20 @@ jobs:
           bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa
           shasum -a 256 out/UK-Remote-ios-arm64-unsigned.ipa > out/UK-Remote-ios-arm64-unsigned.ipa.sha256
           ls -lh out/
+
+      - name: Publish IPA to GitHub Release
+        working-directory: ${{ runner.temp }}/kuku-remote
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
+          gh release create "$RELEASE_TAG" \
+            out/UK-Remote-ios-arm64-unsigned.ipa \
+            out/UK-Remote-ios-arm64-unsigned.ipa.sha256 \
+            --title "UK Remote iOS unsigned (latest)" \
+            --notes "cloud build $(date -u +%Y%m%dT%H%M%SZ) / overlay v18 / run $GITHUB_RUN_NUMBER"
+          echo "https://github.com/shenchihua/kuku-remote/releases/download/$RELEASE_TAG/UK-Remote-ios-arm64-unsigned.ipa"
 
       - uses: actions/upload-artifact@v4
         with:
