@@ -1,4 +1,4 @@
-# build-rev: 2026-12-24-v17-emu-fullfps-navbar-udp
+# build-rev: 2026-12-24-v18-emu-fullfps-navbar-udp-ui
 name: Build iOS unsigned IPA
 
 on:
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://uk-account.chiss.workers.dev/downloads/kuku-overlay-v16.tar.gz
+      KUKU_OVERLAY_URL: https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
     steps:
@@ -37,8 +37,8 @@ jobs:
           echo "[2/4] download overlay"
           downloaded=0
           for url in \
-            "https://api.chiss.vip/downloads/kuku-overlay-v16.tar.gz" \
-            "https://uk-account.chiss.workers.dev/downloads/kuku-overlay-v16.tar.gz"; do
+            "https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz" \
+            "https://uk-account.chiss.workers.dev/downloads/kuku-overlay-v18.tar.gz"; do
             echo "Trying overlay: $url"
             rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
             if curl -fL --retry 3 --retry-all-errors --retry-delay 3 --connect-timeout 15 --max-time 300 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
@@ -58,6 +58,7 @@ jobs:
             echo "::error::TAR_EXTRACT_ERR $tmsg"
             exit 1
           fi
+          echo "[verify] transport row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
           echo "[4/4] done"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
@@ -133,13 +134,10 @@ jobs:
           bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa
           shasum -a 256 out/UK-Remote-ios-arm64-unsigned.ipa > out/UK-Remote-ios-arm64-unsigned.ipa.sha256
           ls -lh out/
-          echo "=== Info.plist identity ==="
-          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$TMPDIR"/kuku-ios-ipa.*/Payload/*.app/Info.plist 2>/dev/null || true
-          unzip -l out/UK-Remote-ios-arm64-unsigned.ipa | grep -E "AppIcon|Info.plist" | head -20 || true
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v17
+          name: UK-Remote-ios-arm64-unsigned-v18
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
