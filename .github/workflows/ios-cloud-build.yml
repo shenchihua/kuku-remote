@@ -1,4 +1,4 @@
-# build-rev: 2026-12-24-v19-emu-fullfps-navbar-udp-ui-release
+# build-rev: 2026-12-24-v20-emu-fullfps-navbar-udp-ui-quota
 name: Build iOS unsigned IPA
 
 on:
@@ -18,7 +18,8 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz
+      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v20.tar.gz
+      KUKU_OVERLAY_FALLBACK_URL: https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
       RELEASE_TAG: ios-latest
@@ -35,14 +36,12 @@ jobs:
           for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
           downloaded=0
-          for url in \
-            "https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz" \
-            "https://uk-account.chiss.workers.dev/downloads/kuku-overlay-v18.tar.gz"; do
+          for url in "$KUKU_OVERLAY_URL" https://uk-files.pages.dev/kuku-overlay.tar.gz "$KUKU_OVERLAY_FALLBACK_URL"; do
             echo "Trying overlay: $url"
             rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
-            if curl -fL --retry 3 --retry-all-errors --retry-delay 3 --connect-timeout 15 --max-time 300 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
+            if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 600 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
               downloaded=1
-              echo "Overlay OK from: $url"
+              echo "Overlay OK from: $url ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
               break
             fi
             echo "::warning::overlay download failed from $url"
@@ -50,8 +49,12 @@ jobs:
           [ "$downloaded" = "1" ] || { echo "::error::all overlay URLs failed"; exit 1; }
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
           echo "[verify] ipv6 row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
+          echo "[verify] transport row hits: $(grep -c '传输方式' src/components/MobileControlCenter.tsx || true)"
           echo "[verify] build tag css: $(grep -c 'ukm2-build-tag' src/styles.css || true)"
           echo "[verify] ime reopen removed: $(grep -c 'kr-kuku-ime-reopen' src/components/MobileKeyboardDock.tsx || true)"
+          echo "[verify] pinned_full patched: $(grep -c 'set_pinned_full' crate/src/server.rs || true)"
+          echo "[verify] cloud sync backoff: $(grep -c 'scheduleNextCloudSync' src/App.tsx || true)"
+          echo "[verify] heartbeat 45s: $(grep -c 'HEARTBEAT_INTERVAL_MS = 45_000' src/utils/customMicrosoftAccount.ts || true)"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
       - name: Prepare vendored crates and scrcpy resource
@@ -103,7 +106,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-intel-v17
+          key: ios-arm64-cloud-intel-v20
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -127,19 +130,33 @@ jobs:
         working-directory: ${{ runner.temp }}/kuku-remote
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release delete "$RELEASE_TAG" --yes --cleanup-tag || true
-          gh release create "$RELEASE_TAG" \
-            out/UK-Remote-ios-arm64-unsigned.ipa \
-            out/UK-Remote-ios-arm64-unsigned.ipa.sha256 \
-            --title "UK Remote iOS unsigned (latest)" \
-            --notes "cloud build $(date -u +%Y%m%dT%H%M%SZ) / overlay v18 / run $GITHUB_RUN_NUMBER"
-          echo "https://github.com/shenchihua/kuku-remote/releases/download/$RELEASE_TAG/UK-Remote-ios-arm64-unsigned.ipa"
+          IPA=out/UK-Remote-ios-arm64-unsigned.ipa
+          SHA=out/UK-Remote-ios-arm64-unsigned.ipa.sha256
+          TAG="$RELEASE_TAG"
+          API="https://api.github.com/repos/$REPO"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          echo "[release] cleaning old release/tag if present"
+          OLD_ID=$(curl -s -H "$AUTH" "$API/releases/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))' 2>/dev/null || true)
+          if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
+          REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
+          if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
+          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v20 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
+          NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
+          echo "[release] new release id = ${NEW_ID:-<empty>}"
+          [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
+          code1=$(curl -sS -X POST -H "$AUTH" -H "Content-Type: application/octet-stream" --data-binary @"$IPA" "https://uploads.github.com/repos/$REPO/releases/$NEW_ID/assets?name=UK-Remote-ios-arm64-unsigned.ipa" -o /dev/null -w '%{http_code}')
+          echo "[release] upload ipa http=$code1"
+          code2=$(curl -sS -X POST -H "$AUTH" -H "Content-Type: text/plain" --data-binary @"$SHA" "https://uploads.github.com/repos/$REPO/releases/$NEW_ID/assets?name=UK-Remote-ios-arm64-unsigned.ipa.sha256" -o /dev/null -w '%{http_code}')
+          echo "[release] upload sha http=$code2"
+          [ "$code1" = "201" ] || { echo "::error::ipa asset upload failed http=$code1"; exit 1; }
+          echo "https://github.com/$REPO/releases/download/$TAG/UK-Remote-ios-arm64-unsigned.ipa"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v18
+          name: UK-Remote-ios-arm64-unsigned-v20
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
