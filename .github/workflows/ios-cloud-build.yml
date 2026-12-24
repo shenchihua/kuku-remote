@@ -1,4 +1,4 @@
-# build-rev: 2026-12-24-v20-emu-fullfps-navbar-udp-ui-quota
+# build-rev: 2026-12-24-v21-emu-fullfps-navbar-udp-ui-quota
 name: Build iOS unsigned IPA
 
 on:
@@ -18,8 +18,8 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v20.tar.gz
-      KUKU_OVERLAY_FALLBACK_URL: https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz
+      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v20-full.tar.gz
+      KUKU_OVERLAY_FALLBACK_URL: https://uk-files.pages.dev/kuku-overlay-v18.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
       RELEASE_TAG: ios-latest
@@ -36,10 +36,10 @@ jobs:
           for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
           downloaded=0
-          for url in "$KUKU_OVERLAY_URL" https://uk-files.pages.dev/kuku-overlay.tar.gz "$KUKU_OVERLAY_FALLBACK_URL"; do
+          for url in "$KUKU_OVERLAY_URL" "$KUKU_OVERLAY_FALLBACK_URL" https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz; do
             echo "Trying overlay: $url"
             rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
-            if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 600 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
+            if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 900 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
               downloaded=1
               echo "Overlay OK from: $url ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
               break
@@ -48,6 +48,8 @@ jobs:
           done
           [ "$downloaded" = "1" ] || { echo "::error::all overlay URLs failed"; exit 1; }
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
+          cd "$SRC_DIR"
+          echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
           echo "[verify] ipv6 row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
           echo "[verify] transport row hits: $(grep -c '传输方式' src/components/MobileControlCenter.tsx || true)"
           echo "[verify] build tag css: $(grep -c 'ukm2-build-tag' src/styles.css || true)"
@@ -68,6 +70,11 @@ jobs:
             local dir="$1" url="$2" sha="$3"
             if [ -d "$dir/.git" ] && git -C "$dir" rev-parse --verify "$sha^{commit}" >/dev/null 2>&1; then
               echo "[vendor] $dir already at $sha, skip"
+              return 0
+            fi
+            if [ -d "$dir" ] && [ -z "$(ls -A "$dir" 2>/dev/null)" ]; then rm -rf "$dir"; fi
+            if [ -d "$dir" ] && [ ! -d "$dir/.git" ] && [ -n "$(ls -A "$dir" 2>/dev/null)" ]; then
+              echo "[vendor] $dir shipped inside overlay, keep as-is"
               return 0
             fi
             rm -rf "$dir"
@@ -121,7 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol
+          cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol 2>&1 | tail -60
           bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa
           shasum -a 256 out/UK-Remote-ios-arm64-unsigned.ipa > out/UK-Remote-ios-arm64-unsigned.ipa.sha256
           ls -lh out/
@@ -143,7 +150,7 @@ jobs:
           if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
           REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
           if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
-          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v20 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
+          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v20-full / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
           NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
           echo "[release] new release id = ${NEW_ID:-<empty>}"
           [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
