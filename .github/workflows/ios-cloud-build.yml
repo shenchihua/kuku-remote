@@ -1,4 +1,4 @@
-# build-rev: 2026-12-25-v25b-ipachrome-logs
+# build-rev: 2026-12-25-v25c-ipachrome-iosfix
 name: Build iOS unsigned IPA
 
 on:
@@ -53,12 +53,8 @@ jobs:
           echo "[verify] v25 chrome css: $(grep -c 'v25' src/styles.css || true)"
           echo "[verify] v25 top-right: $(grep -c 'ukm2-top-right' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] v25 build tag: $(grep -c '>v25<' src/components/UkMobileHomeV2.tsx || true)"
-          echo "[verify] ipv6 row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
-          echo "[verify] transport row hits: $(grep -c '传输方式' src/components/MobileControlCenter.tsx || true)"
-          echo "[verify] ime bar disabled: $(grep -c 'imeShortcutBarMode=\"never\"' src/components/RemoteStageView.tsx || true)"
-          echo "[verify] pinned_full patched: $(grep -c 'set_pinned_full' crate/src/server.rs || true)"
-          echo "[verify] cloud sync backoff: $(grep -c 'scheduleNextCloudSync' src/App.tsx || true)"
-          echo "[verify] heartbeat 45s: $(grep -c 'HEARTBEAT_INTERVAL_MS = 45_000' src/utils/customMicrosoftAccount.ts || true)"
+          echo "[verify] ios stub helper_note_toggle: $(grep -c 'not(target_os = \"windows\")' src-tauri/src/emu_hidden.rs || true)"
+          echo "[verify] mobile canonical stub: $(grep -c 'pub fn canonical_boss_shortcut' src-tauri/src/boss_key.rs || true)"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
       - name: Prepare vendored crates and scrcpy resource
