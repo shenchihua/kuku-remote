@@ -1,0 +1,972 @@
+=== cargo build ===
+[1m[92m    Updating[0m crates.io index
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m adler2 v2.0.1
+[1m[92m  Downloaded[0m bit-set v0.8.0
+[1m[92m  Downloaded[0m base64 v0.21.7
+[1m[92m  Downloaded[0m base64ct v1.8.3
+[1m[92m  Downloaded[0m ref-cast-impl v1.0.27
+[1m[92m  Downloaded[0m aho-corasick v1.1.5
+[1m[92m  Downloaded[0m alloc-no-stdlib v3.0.0
+[1m[92m  Downloaded[0m alloc-stdlib v0.3.0
+[1m[92m  Downloaded[0m atomic-waker v1.1.2
+[1m[92m  Downloaded[0m autocfg v1.5.1
+[1m[92m  Downloaded[0m block-buffer v0.12.1
+[1m[92m  Downloaded[0m bs58 v0.5.1
+[1m[92m  Downloaded[0m bytemuck v1.25.2
+[1m[92m  Downloaded[0m const-oid v0.9.6
+[1m[92m  Downloaded[0m const-oid v0.10.3
+[1m[92m  Downloaded[0m curve25519-dalek-derive v0.1.1
+[1m[92m  Downloaded[0m ed25519 v2.2.3
+[1m[92m  Downloaded[0m equivalent v1.0.3
+[1m[92m  Downloaded[0m anyhow v1.0.104
+[1m[92m  Downloaded[0m argon2 v0.5.3
+[1m[92m  Downloaded[0m blake2 v0.10.6
+[1m[92m  Downloaded[0m block-buffer v0.10.4
+[1m[92m  Downloaded[0m byteorder v1.5.0
+[1m[92m  Downloaded[0m byteorder-lite v0.1.0
+[1m[92m  Downloaded[0m bytes v1.12.2
+[1m[92m  Downloaded[0m cargo_metadata v0.19.2
+[1m[92m  Downloaded[0m cargo_toml v1.0.1
+[1m[92m  Downloaded[0m cfg-if v1.0.5
+[1m[92m  Downloaded[0m cfg_aliases v0.2.2
+[1m[92m  Downloaded[0m cmake v0.1.58
+[1m[92m  Downloaded[0m core-foundation-sys v0.8.7
+[1m[92m  Downloaded[0m core-graphics-types v0.2.0
+[1m[92m  Downloaded[0m cpufeatures v0.2.17
+[1m[92m  Downloaded[0m cpufeatures v0.3.1
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+[1m[92m  Downloaded[0m crypto-common v0.1.7
+[1m[92m  Downloaded[0m cssparser-macros v0.7.1
+[1m[92m  Downloaded[0m darling_macro v0.24.1
+[1m[92m  Downloaded[0m digest v0.11.3
+[1m[92m  Downloaded[0m dirs-sys v0.5.0
+[1m[92m  Downloaded[0m dpi v0.1.2
+[1m[92m  Downloaded[0m dtoa-short v0.3.5
+[1m[92m  Downloaded[0m dunce v1.0.5
+[1m[92m  Downloaded[0m dyn-clone v1.0.20
+[1m[92m  Downloaded[0m embed_plist v1.2.2
+[1m[92m  Downloaded[0m erased-serde v0.4.11
+[1m[92m  Downloaded[0m errno v0.3.15
+[1m[92m  Downloaded[0m fdeflate v0.3.7
+[1m[92m  Downloaded[0m fnv v1.0.7
+[1m[92m  Downloaded[0m foreign-types v0.5.0
+[1m[92m  Downloaded[0m foreign-types-macros v0.2.4
+[1m[92m  Downloaded[0m foreign-types-shared v0.3.1
+[1m[92m  Downloaded[0m form_urlencoded v1.2.3
+[1m[92m  Downloaded[0m futures-core v0.3.34
+[1m[92m  Downloaded[0m futures-io v0.3.34
+[1m[92m  Downloaded[0m futures-macro v0.3.34
+[1m[92m  Downloaded[0m futures-sink v0.3.34
+[1m[92m  Downloaded[0m futures-task v0.3.34
+[1m[92m  Downloaded[0m base64 v0.23.1
+[1m[92m  Downloaded[0m bit-vec v0.8.0
+[1m[92m  Downloaded[0m block2 v0.6.2
+[1m[92m  Downloaded[0m camino v1.2.6
+[1m[92m  Downloaded[0m cargo-platform v0.1.9
+[1m[92m  Downloaded[0m cfb v0.14.0
+[1m[92m  Downloaded[0m chacha20 v0.10.2
+[1m[92m  Downloaded[0m cookie v0.18.2
+[1m[92m  Downloaded[0m core-foundation v0.10.1
+[1m[92m  Downloaded[0m core-graphics v0.25.0
+[1m[92m  Downloaded[0m crc32fast v1.5.5
+[1m[92m  Downloaded[0m crypto-common v0.2.2
+[1m[92m  Downloaded[0m cssparser v0.37.0
+[1m[92m  Downloaded[0m ctor v1.0.14
+[1m[92m  Downloaded[0m darling v0.24.1
+[1m[92m  Downloaded[0m deranged v0.5.9
+[1m[92m  Downloaded[0m digest v0.10.7
+[1m[92m  Downloaded[0m dirs v7.0.0
+[1m[92m  Downloaded[0m dispatch2 v0.3.1
+[1m[92m  Downloaded[0m displaydoc v0.2.7
+[1m[92m  Downloaded[0m dtoa v1.0.11
+[1m[92m  Downloaded[0m ed25519-dalek v2.2.0
+[1m[92m  Downloaded[0m embed-resource v3.0.12
+[1m[92m  Downloaded[0m fastrand v2.5.0
+[1m[92m  Downloaded[0m find-msvc-tools v0.1.15
+[1m[92m  Downloaded[0m foldhash v0.2.0
+[1m[92m  Downloaded[0m fs_extra v1.3.0
+[1m[92m  Downloaded[0m futures-channel v0.3.34
+[1m[92m  Downloaded[0m quinn-udp v0.5.16
+[1m[92m  Downloaded[0m rand_core v0.6.4
+[1m[92m  Downloaded[0m serde_repr v0.1.21
+[1m[92m  Downloaded[0m once_cell v1.21.4
+[1m[92m  Downloaded[0m option-ext v0.2.0
+[1m[92m  Downloaded[0m aws-lc-rs v1.19.0
+[1m[92m  Downloaded[0m bitflags v2.13.2
+[1m[92m  Downloaded[0m brotli-decompressor v6.3.2
+[1m[92m  Downloaded[0m cc v1.11.3
+[1m[92m  Downloaded[0m chrono v0.4.45
+[1m[92m  Downloaded[0m crossbeam-channel v0.5.17
+[1m[92m  Downloaded[0m curve25519-dalek v4.1.3
+[1m[92m  Downloaded[0m darling_core v0.24.1
+[1m[92m  Downloaded[0m der v0.7.10
+[1m[92m  Downloaded[0m derive_more v2.1.1
+[1m[92m  Downloaded[0m derive_more-impl v2.1.1
+[1m[92m  Downloaded[0m dom_query v0.28.0
+[1m[92m  Downloaded[0m flate2 v1.1.11
+[1m[92m  Downloaded[0m same-file v1.0.6
+[1m[92m  Downloaded[0m scopeguard v1.2.0
+[1m[92m  Downloaded[0m serde_spanned v1.1.3
+[1m[92m  Downloaded[0m serialize-to-javascript v0.1.2
+[1m[92m  Downloaded[0m serialize-to-javascript-impl v0.1.2
+[1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+[1m[92m  Downloaded[0m static_vcruntime v3.0.0
+[1m[92m  Downloaded[0m string_cache_codegen v0.6.1
+[1m[92m  Downloaded[0m sync_wrapper v1.0.2
+[1m[92m  Downloaded[0m time-core v0.1.9
+[1m[92m  Downloaded[0m tokio-macros v2.7.2
+[1m[92m  Downloaded[0m tower-layer v0.3.3
+[1m[92m  Downloaded[0m tower-service v0.3.3
+[1m[92m  Downloaded[0m try-lock v0.2.5
+[1m[92m  Downloaded[0m typeid v1.0.3
+[1m[92m  Downloaded[0m brotli v9.1.3
+[1m[92m  Downloaded[0m rand_core v0.9.5
+[1m[92m  Downloaded[0m rand_core v0.10.1
+[1m[92m  Downloaded[0m rand_pcg v0.10.3
+[1m[92m  Downloaded[0m ref-cast v1.0.27
+[1m[92m  Downloaded[0m rustc-hash v2.1.3
+[1m[92m  Downloaded[0m rustc_version v0.4.1
+[1m[92m  Downloaded[0m schemars_derive v0.8.22
+[1m[92m  Downloaded[0m security-framework-sys v2.17.0
+[1m[92m  Downloaded[0m serde-untagged v0.1.9
+[1m[92m  Downloaded[0m serde_derive_internals v0.29.1
+[1m[92m  Downloaded[0m servo_arc v0.4.3
+[1m[92m  Downloaded[0m sha2 v0.11.1
+[1m[92m  Downloaded[0m shlex v2.0.1
+[1m[92m  Downloaded[0m signal-hook-registry v1.4.8
+[1m[92m  Downloaded[0m signature v2.2.0
+[1m[92m  Downloaded[0m simd-adler32 v0.3.10
+[1m[92m  Downloaded[0m siphasher v1.0.4
+[1m[92m  Downloaded[0m smallvec v1.16.6
+[1m[92m  Downloaded[0m spki v0.7.3
+[1m[92m  Downloaded[0m string_cache v0.9.0
+[1m[92m  Downloaded[0m strsim v0.11.1
+[1m[92m  Downloaded[0m subtle v2.6.1
+[1m[92m  Downloaded[0m swift-rs v1.0.9
+[1m[92m  Downloaded[0m synstructure v0.14.0
+[1m[92m  Downloaded[0m tauri-codegen v2.7.6
+[1m[92m  Downloaded[0m tauri-winres v0.3.7
+[1m[92m  Downloaded[0m tendril v0.5.1
+[1m[92m  Downloaded[0m thiserror v2.0.21
+[1m[92m  Downloaded[0m thiserror-impl v2.0.21
+[1m[92m  Downloaded[0m tinystr v0.8.5
+[1m[92m  Downloaded[0m tokio-rustls v0.26.6
+[1m[92m  Downloaded[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m  Downloaded[0m toml_writer v1.2.0+spec-1.1.0
+[1m[92m  Downloaded[0m unicode-ident v1.0.27
+[1m[92m  Downloaded[0m pkg-config v0.3.34
+[1m[92m  Downloaded[0m plist v1.10.4
+[1m[92m  Downloaded[0m png v0.18.1
+[1m[92m  Downloaded[0m potential_utf v0.1.6
+[1m[92m  Downloaded[0m powerfmt v0.2.1
+[1m[92m  Downloaded[0m ppv-lite86 v0.2.21
+[1m[92m  Downloaded[0m precomputed-hash v0.1.1
+[1m[92m  Downloaded[0m proc-macro2 v1.0.107
+[1m[92m  Downloaded[0m quote v1.0.47
+[1m[92m  Downloaded[0m raw-window-handle v0.6.2
+[1m[92m  Downloaded[0m rustls-pki-types v1.16.0
+[1m[92m  Downloaded[0m rustls-platform-verifier v0.7.1
+[1m[92m  Downloaded[0m semver v1.0.28
+[1m[92m  Downloaded[0m serde_derive v1.0.229
+[1m[92m  Downloaded[0m serde_with_macros v3.25.0
+[1m[92m  Downloaded[0m sha2 v0.10.9
+[1m[92m  Downloaded[0m slab v0.4.12
+[1m[92m  Downloaded[0m socket2 v0.6.5
+[1m[92m  Downloaded[0m tauri-build v2.7.6
+[1m[92m  Downloaded[0m tauri-macros v2.7.6
+[1m[92m  Downloaded[0m tauri-runtime v2.12.4
+[1m[92m  Downloaded[0m tauri-runtime-wry v2.12.5
+[1m[92m  Downloaded[0m time-macros v0.2.32
+[1m[92m  Downloaded[0m toml_parser v1.1.6+spec-1.1.0
+[1m[92m  Downloaded[0m tracing-attributes v0.1.31
+[1m[92m  Downloaded[0m tracing-core v0.1.36
+[1m[92m  Downloaded[0m tray-icon v0.25.1
+[1m[92m  Downloaded[0m parking_lot v0.12.5
+[1m[92m  Downloaded[0m pxfm v0.1.30
+[1m[92m  Downloaded[0m quick-xml v0.42.0
+[1m[92m  Downloaded[0m quinn v0.11.12
+[1m[92m  Downloaded[0m quinn-proto v0.11.19
+[1m[92m  Downloaded[0m schemars v0.8.22
+[1m[92m  Downloaded[0m schemars v0.9.0
+[1m[92m  Downloaded[0m schemars v1.2.3
+[1m[92m  Downloaded[0m security-framework v3.7.0
+[1m[92m  Downloaded[0m selectors v0.38.0
+[1m[92m  Downloaded[0m serde v1.0.229
+[1m[92m  Downloaded[0m serde_core v1.0.229
+[1m[92m  Downloaded[0m tinyvec v1.13.3
+[1m[92m  Downloaded[0m toml v1.2.2+spec-1.1.0
+[1m[92m  Downloaded[0m http-body v1.1.0
+[1m[92m  Downloaded[0m hybrid-array v0.4.15
+[1m[92m  Downloaded[0m hyper v1.12.0
+[1m[92m  Downloaded[0m hyper-rustls v0.27.10
+[1m[92m  Downloaded[0m iana-time-zone v0.1.65
+[1m[92m  Downloaded[0m rustls-webpki v0.103.17
+[1m[92m  Downloaded[0m tokio-util v0.7.20
+[1m[92m  Downloaded[0m tower v0.5.3
+[1m[92m  Downloaded[0m typenum v1.20.1
+[1m[92m  Downloaded[0m http-body-util v0.1.5
+[1m[92m  Downloaded[0m httparse v1.10.1
+[1m[92m  Downloaded[0m hyper-util v0.1.21
+[1m[92m  Downloaded[0m ico v0.6.0
+[1m[92m  Downloaded[0m icu_locale_core v2.4.0
+[1m[92m  Downloaded[0m icu_provider v2.4.0
+[1m[92m  Downloaded[0m ident_case v1.0.1
+[1m[92m  Downloaded[0m idna_adapter v1.2.2
+[1m[92m  Downloaded[0m itoa v1.0.19
+[1m[92m  Downloaded[0m futures-util v0.3.34
+[1m[92m  Downloaded[0m regex v1.13.2
+[1m[92m  Downloaded[0m serde_json v1.0.154
+[1m[92m  Downloaded[0m tauri-utils v2.10.4
+[1m[92m  Downloaded[0m tower-http v0.6.11
+[1m[92m  Downloaded[0m icu_collections v2.4.0
+[1m[92m  Downloaded[0m icu_normalizer_data v2.4.0
+[1m[92m  Downloaded[0m icu_properties v2.4.0
+[1m[92m  Downloaded[0m idna v1.1.0
+[1m[92m  Downloaded[0m indexmap v1.9.3
+[1m[92m  Downloaded[0m indexmap v2.14.2
+[1m[92m  Downloaded[0m infer v0.22.0
+[1m[92m  Downloaded[0m ipnet v2.12.2
+[1m[92m  Downloaded[0m jobserver v0.1.35
+[1m[92m  Downloaded[0m json-patch v4.2.0
+[1m[92m  Downloaded[0m jsonptr v0.7.1
+[1m[92m  Downloaded[0m litemap v0.8.3
+[1m[92m  Downloaded[0m log v0.4.35
+[1m[92m  Downloaded[0m lru-slab v0.1.3
+[1m[92m  Downloaded[0m markup5ever v0.39.0
+[1m[92m  Downloaded[0m new_debug_unreachable v1.0.6
+[1m[92m  Downloaded[0m num-conv v0.2.2
+[1m[92m  Downloaded[0m objc2-exception-helper v0.1.1
+[1m[92m  Downloaded[0m objc2-io-surface v0.3.2
+[1m[92m  Downloaded[0m objc2-user-notifications v0.3.2
+[1m[92m  Downloaded[0m percent-encoding v2.3.2
+[1m[92m  Downloaded[0m phf_codegen v0.13.1
+[1m[92m  Downloaded[0m phf_generator v0.13.1
+[1m[92m  Downloaded[0m phf_macros v0.13.1
+[1m[92m  Downloaded[0m reqwest v0.13.5
+[1m[92m  Downloaded[0m serde_with v3.25.0
+[1m[92m  Downloaded[0m jiff-core v0.1.8
+[1m[92m  Downloaded[0m keyboard-types v0.8.3
+[1m[92m  Downloaded[0m lock_api v0.4.14
+[1m[92m  Downloaded[0m memchr v2.8.3
+[1m[92m  Downloaded[0m mime v0.3.18
+[1m[92m  Downloaded[0m objc2-core-location v0.3.2
+[1m[92m  Downloaded[0m objc2-encode v4.1.0
+[1m[92m  Downloaded[0m objc2-quartz-core v0.3.2
+[1m[92m  Downloaded[0m parking_lot_core v0.9.12
+[1m[92m  Downloaded[0m password-hash v0.5.0
+[1m[92m  Downloaded[0m phf v0.13.1
+[1m[92m  Downloaded[0m time v0.3.55
+[1m[92m  Downloaded[0m image v0.25.10
+[1m[92m  Downloaded[0m jiff-core v1.0.1
+[1m[92m  Downloaded[0m miniz_oxide v0.8.9
+[1m[92m  Downloaded[0m miniz_oxide v0.9.1
+[1m[92m  Downloaded[0m num-traits v0.2.19
+[1m[92m  Downloaded[0m objc2-core-data v0.3.2
+[1m[92m  Downloaded[0m untrusted v0.9.0
+[1m[92m  Downloaded[0m utf8_iter v1.1.0
+[1m[92m  Downloaded[0m version_check v0.9.5
+[1m[92m  Downloaded[0m regex-syntax v0.8.12
+[1m[92m  Downloaded[0m rustls v0.23.46
+[1m[92m  Downloaded[0m syn v2.0.119
+[1m[92m  Downloaded[0m syn v3.0.10
+[1m[92m  Downloaded[0m tao v0.37.3
+[1m[92m  Downloaded[0m tauri v2.12.7
+[1m[92m  Downloaded[0m objc2-cloud-kit v0.3.2
+[1m[92m  Downloaded[0m objc2-core-graphics v0.3.2
+[1m[92m  Downloaded[0m objc2-core-image v0.3.2
+[1m[92m  Downloaded[0m objc2-core-text v0.3.2
+[1m[92m  Downloaded[0m phf_shared v0.13.1
+[1m[92m  Downloaded[0m pin-project-lite v0.2.18
+[1m[92m  Downloaded[0m pkcs8 v0.10.2
+[1m[92m  Downloaded[0m rand_chacha v0.9.0
+[1m[92m  Downloaded[0m urlpattern v0.6.0
+[1m[92m  Downloaded[0m utf_types v1.0.0
+[1m[92m  Downloaded[0m tracing v0.1.44
+[1m[92m  Downloaded[0m icu_properties_data v2.4.0
+[1m[92m  Downloaded[0m mio v1.2.5
+[1m[92m  Downloaded[0m uuid v1.29.3
+[1m[92m  Downloaded[0m regex-automata v0.4.19
+[1m[92m  Downloaded[0m muda v0.20.0
+[1m[92m  Downloaded[0m objc2-web-kit v0.3.2
+[1m[92m  Downloaded[0m rand v0.9.5
+[1m[92m  Downloaded[0m url v2.5.9
+[1m[92m  Downloaded[0m generic-array v0.14.7
+[1m[92m  Downloaded[0m objc2-core-foundation v0.3.2
+[1m[92m  Downloaded[0m rand v0.10.4
+[1m[92m  Downloaded[0m zeroize v1.9.2
+[1m[92m  Downloaded[0m zerovec-derive v0.11.7
+[1m[92m  Downloaded[0m tokio v1.54.1
+[1m[92m  Downloaded[0m zmij v1.0.23
+[1m[92m  Downloaded[0m getrandom v0.2.17
+[1m[92m  Downloaded[0m ring v0.17.14
+[1m[92m  Downloaded[0m moxcms v0.8.1
+[1m[92m  Downloaded[0m walkdir v2.5.1
+[1m[92m  Downloaded[0m web_atoms v0.2.6
+[1m[92m  Downloaded[0m getrandom v0.3.4
+[1m[92m  Downloaded[0m getrandom v0.4.3
+[1m[92m  Downloaded[0m icu_normalizer v2.4.0
+[1m[92m  Downloaded[0m want v0.3.2
+[1m[92m  Downloaded[0m webpki-roots v1.0.12
+[1m[92m  Downloaded[0m zerofrom-derive v0.1.8
+[1m[92m  Downloaded[0m zerotrie v0.2.5
+[1m[92m  Downloaded[0m winnow v1.0.5
+[1m[92m  Downloaded[0m wry v0.57.3
+[1m[92m  Downloaded[0m objc2 v0.6.5
+[1m[92m  Downloaded[0m zerocopy v0.8.66
+[1m[92m  Downloaded[0m zerovec v0.11.9
+[1m[92m  Downloaded[0m web-time v1.1.0
+[1m[92m  Downloaded[0m webpki-roots v0.26.11
+[1m[92m  Downloaded[0m zerofrom v0.1.8
+[1m[92m  Downloaded[0m writeable v0.6.4
+[1m[92m  Downloaded[0m yoke-derive v0.8.4
+[1m[92m  Downloaded[0m zlib-rs v0.6.8
+[1m[92m  Downloaded[0m objc2-foundation v0.3.2
+[1m[92m  Downloaded[0m yoke v0.8.4
+[1m[92m  Downloaded[0m window-vibrancy v0.8.1
+[1m[92m  Downloaded[0m glob v0.3.4
+[1m[92m  Downloaded[0m heck v0.5.0
+[1m[92m  Downloaded[0m hex v0.4.3
+[1m[92m  Downloaded[0m hashbrown v0.12.3
+[1m[92m  Downloaded[0m hashbrown v0.17.2
+[1m[92m  Downloaded[0m html5ever v0.39.0
+[1m[92m  Downloaded[0m objc2-app-kit v0.3.2
+[1m[92m  Downloaded[0m jiff v0.2.46
+[1m[92m  Downloaded[0m objc2-ui-kit v0.3.2
+[1m[92m  Downloaded[0m jiff v1.0.2
+[1m[92m  Downloaded[0m http v1.5.0
+[1m[92m  Downloaded[0m libc v0.2.191
+[1m[92m  Downloaded[0m aws-lc-sys v0.47.0
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.27
+[1m[92m   Compiling[0m libc v0.2.191
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m find-msvc-tools v0.1.15
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m cc v1.11.3
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m icu_properties_data v2.4.0
+[1m[92m   Compiling[0m icu_normalizer_data v2.4.0
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m siphasher v1.0.4
+[1m[92m   Compiling[0m phf_shared v0.13.1
+[1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m phf_generator v0.13.1
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m   Compiling[0m thiserror v2.0.21
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m smallvec v1.16.6
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m itoa v1.0.19
+[1m[92m   Compiling[0m dunce v1.0.5
+[1m[92m   Compiling[0m objc2-exception-helper v0.1.1
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m yoke-derive v0.8.4
+[1m[92m   Compiling[0m zerovec-derive v0.11.7
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m yoke v0.8.4
+[1m[92m   Compiling[0m thiserror-impl v2.0.21
+[1m[92m   Compiling[0m zerovec v0.11.9
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m phf_macros v0.13.1
+[1m[92m   Compiling[0m objc2 v0.6.5
+[1m[92m   Compiling[0m typeid v1.0.3
+[1m[92m   Compiling[0m bytes v1.12.2
+[1m[92m   Compiling[0m objc2-encode v4.1.0
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m tinystr v0.8.5
+[1m[92m   Compiling[0m phf_codegen v0.13.1
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m ident_case v1.0.1
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m erased-serde v0.4.11
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m utf_types v1.0.0
+[1m[92m   Compiling[0m utf8_iter v1.1.0
+[1m[92m   Compiling[0m icu_locale_core v2.4.0
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m pin-project-lite v0.2.18
+[1m[92m   Compiling[0m icu_provider v2.4.0
+[1m[92m   Compiling[0m icu_collections v2.4.0
+[1m[92m   Compiling[0m objc2-core-foundation v0.3.2
+[1m[92m   Compiling[0m zeroize v1.9.2
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m new_debug_unreachable v1.0.6
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m crc32fast v1.5.5
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m phf v0.13.1
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m string_cache_codegen v0.6.1
+[1m[92m   Compiling[0m cmake v0.1.58
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m precomputed-hash v0.1.1
+[1m[92m   Compiling[0m fs_extra v1.3.0
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m web_atoms v0.2.6
+[1m[92m   Compiling[0m serde_with_macros v3.25.0
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m icu_normalizer v2.4.0
+[1m[92m   Compiling[0m aws-lc-sys v0.47.0
+[1m[92m   Compiling[0m icu_properties v2.4.0
+[1m[92m   Compiling[0m block2 v0.6.2
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m winnow v1.0.5
+[1m[92m   Compiling[0m toml_parser v1.1.6+spec-1.1.0
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m objc2-foundation v0.3.2
+[1m[92m   Compiling[0m string_cache v0.9.0
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m errno v0.3.15
+[1m[92m   Compiling[0m dtoa v1.0.11
+[1m[92m   Compiling[0m log v0.4.35
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m toml_writer v1.2.0+spec-1.1.0
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m dtoa-short v0.3.5
+[1m[92m   Compiling[0m toml v1.2.2+spec-1.1.0
+[1m[92m   Compiling[0m signal-hook-registry v1.4.8
+[1m[92m   Compiling[0m uuid v1.29.3
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m tendril v0.5.1
+[1m[92m   Compiling[0m selectors v0.38.0
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m cssparser-macros v0.7.1
+[1m[92m   Compiling[0m rustc_version v0.4.1
+[1m[92m   Compiling[0m indexmap v1.9.3
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m mio v1.2.5
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m camino v1.2.6
+[1m[92m   Compiling[0m aws-lc-rs v1.19.0
+[1m[92m   Compiling[0m regex-syntax v0.8.12
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m alloc-no-stdlib v3.0.0
+[1m[92m   Compiling[0m alloc-stdlib v0.3.0
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m regex-automata v0.4.19
+[1m[92m   Compiling[0m cssparser v0.37.0
+[1m[92m   Compiling[0m derive_more v2.1.1
+[1m[92m   Compiling[0m markup5ever v0.39.0
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m rustls-pki-types v1.16.0
+[1m[92m   Compiling[0m swift-rs v1.0.9
+[1m[92m   Compiling[0m serde_derive_internals v0.29.1
+[1m[92m   Compiling[0m servo_arc v0.4.3
+[1m[92m   Compiling[0m bit-vec v0.8.0
+[1m[92m   Compiling[0m equivalent v1.0.3
+[1m[92m   Compiling[0m core-foundation-sys v0.8.7
+[1m[92m   Compiling[0m hashbrown v0.17.2
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m web-time v1.1.0
+[1m[92m   Compiling[0m deranged v0.5.9
+[1m[92m   Compiling[0m powerfmt v0.2.1
+[1m[92m   Compiling[0m hashbrown v0.12.3
+[1m[92m   Compiling[0m schemars v0.8.22
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m cfb v0.14.0
+[1m[92m   Compiling[0m schemars_derive v0.8.22
+[1m[92m   Compiling[0m bit-set v0.8.0
+[1m[92m   Compiling[0m html5ever v0.39.0
+[1m[92m   Compiling[0m regex v1.13.2
+[1m[92m   Compiling[0m brotli-decompressor v6.3.2
+[1m[92m   Compiling[0m jsonptr v0.7.1
+[1m[92m   Compiling[0m cargo-platform v0.1.9
+[1m[92m   Compiling[0m quick-xml v0.42.0
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m same-file v1.0.6
+[1m[92m   Compiling[0m base64 v0.21.7
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m dyn-clone v1.0.20
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m simd-adler32 v0.3.10
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m tauri-utils v2.10.4
+[1m[92m   Compiling[0m plist v1.10.4
+[1m[92m   Compiling[0m dom_query v0.28.0
+[1m[92m   Compiling[0m brotli v9.1.3
+[1m[92m   Compiling[0m walkdir v2.5.1
+[1m[92m   Compiling[0m json-patch v4.2.0
+[1m[92m   Compiling[0m cargo_metadata v0.19.2
+[1m[92m   Compiling[0m urlpattern v0.6.0
+[1m[92m   Compiling[0m serde-untagged v0.1.9
+[1m[92m   Compiling[0m infer v0.22.0
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m serde_with v3.25.0
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m ctor v1.0.14
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m glob v0.3.4
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m try-lock v0.2.5
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m want v0.3.2
+[1m[92m   Compiling[0m miniz_oxide v0.9.1
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m zerocopy v0.8.66
+[1m[92m   Compiling[0m rustls-webpki v0.103.17
+[1m[92m   Compiling[0m hyper v1.12.0
+[1m[92m   Compiling[0m flate2 v1.1.11
+[1m[92m   Compiling[0m security-framework-sys v2.17.0
+[1m[92m   Compiling[0m core-foundation v0.10.1
+[1m[92m   Compiling[0m objc2-cloud-kit v0.3.2
+[1m[92m   Compiling[0m objc2-quartz-core v0.3.2
+[1m[92m   Compiling[0m objc2-core-location v0.3.2
+[1m[92m   Compiling[0m objc2-core-data v0.3.2
+[1m[92m   Compiling[0m objc2-core-image v0.3.2
+[1m[92m   Compiling[0m objc2-user-notifications v0.3.2
+[1m[92m   Compiling[0m curve25519-dalek v4.1.3
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m objc2-core-graphics v0.3.2
+[1m[92m   Compiling[0m objc2-core-text v0.3.2
+[1m[92m   Compiling[0m cookie v0.18.2
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m tokio-rustls v0.26.6
+[1m[92m   Compiling[0m hyper-util v0.1.21
+[1m[92m   Compiling[0m objc2-ui-kit v0.3.2
+[1m[92m   Compiling[0m security-framework v3.7.0
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m fdeflate v0.3.7
+[1m[92m   Compiling[0m dpi v0.1.2
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m option-ext v0.2.0
+[1m[92m   Compiling[0m signature v2.2.0
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m raw-window-handle v0.6.2
+[1m[92m   Compiling[0m const-oid v0.10.3
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m tokio-util v0.7.20
+[1m[92m   Compiling[0m dirs-sys v0.5.0
+[1m[92m   Compiling[0m ed25519 v2.2.3
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m png v0.18.1
+[1m[92m   Compiling[0m wry v0.57.3
+[1m[92m   Compiling[0m rustls-platform-verifier v0.7.1
+[1m[92m   Compiling[0m hyper-rustls v0.27.10
+[1m[92m   Compiling[0m tower-http v0.6.11
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m iana-time-zone v0.1.65
+[1m[92m   Compiling[0m embed-resource v3.0.12
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m pxfm v0.1.30
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m rand_core v0.6.4
+[1m[92m   Compiling[0m tauri-runtime v2.12.4
+[1m[92m   Compiling[0m base64ct v1.8.3
+[1m[92m   Compiling[0m password-hash v0.5.0
+[1m[92m   Compiling[0m sha2 v0.11.1
+[1m[92m   Compiling[0m moxcms v0.8.1
+[1m[92m   Compiling[0m ico v0.6.0
+[1m[92m   Compiling[0m tauri-winres v0.3.7
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m reqwest v0.13.5
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m crossbeam-channel v0.5.17
+[1m[92m   Compiling[0m ed25519-dalek v2.2.0
+[1m[92m   Compiling[0m dirs v7.0.0
+[1m[92m   Compiling[0m tauri v2.12.7
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m kuku-core v0.1.9 (/Users/runner/work/_temp/kuku-remote/vendor/kuku-core)
+[1m[92m   Compiling[0m webpki-roots v1.0.12
+[1m[92m   Compiling[0m objc2-web-kit v0.3.2
+[1m[92m   Compiling[0m cargo_toml v1.0.1
+[1m[92m   Compiling[0m bytemuck v1.25.2
+[1m[92m   Compiling[0m static_vcruntime v3.0.0
+[1m[92m   Compiling[0m byteorder-lite v0.1.0
+[1m[92m   Compiling[0m tauri-runtime-wry v2.12.5
+[1m[92m   Compiling[0m image v0.25.10
+[1m[92m   Compiling[0m kuku-proto v0.1.9 (/Users/runner/work/_temp/kuku-remote/vendor/kuku-proto)
+[1m[92m   Compiling[0m tauri-build v2.7.6
+[1m[92m   Compiling[0m webpki-roots v0.26.11
+[1m[92m   Compiling[0m argon2 v0.5.3
+[1m[92m   Compiling[0m tao v0.37.3
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m tauri-codegen v2.7.6
+[1m[92m   Compiling[0m kuku-apk v0.1.9 (/Users/runner/work/_temp/kuku-remote/vendor/kuku-apk)
+[1m[92m   Compiling[0m serialize-to-javascript-impl v0.1.2
+[1m[92m   Compiling[0m kuku-remote-backend v1.0.0 (/Users/runner/work/_temp/kuku-remote/backend)
+[1m[92m   Compiling[0m kuku-remote v1.0.0 (/Users/runner/work/_temp/kuku-remote/crate)
+[1m[92m   Compiling[0m serialize-to-javascript v0.1.2
+[1m[92m   Compiling[0m tauri-macros v2.7.6
+[1m[92m   Compiling[0m kuku-remote-app v1.0.0 (/Users/runner/work/_temp/kuku-remote/src-tauri)
+[1m[92m   Compiling[0m serde_repr v0.1.21
+[1m[92m   Compiling[0m mime v0.3.18
+[1m[33mwarning[0m[1m: variant `Permanent` is never constructed[0m
+    [1m[94m--> [0mcrate/src/server.rs:3375:5
+     [1m[94m|[0m
+[1m[94m3372[0m [1m[94m|[0m enum HostUdpDemotion {
+     [1m[94m|[0m      [1m[94m---------------[0m [1m[94mvariant in this enum[0m
+[1m[94m...[0m
+[1m[94m3375[0m [1m[94m|[0m     Permanent,
+     [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: `HostUdpDemotion` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+     [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `HashSet`[0m
+ [1m[94m--> [0mbackend/src/emulator_manager.rs:9:33
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m use std::collections::{HashMap, HashSet};
+  [1m[94m|[0m                                 [1m[33m^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `std::time::Instant`[0m
+  [1m[94m--> [0mbackend/src/emulator_native.rs:15:5
+   [1m[94m|[0m
+[1m[94m15[0m [1m[94m|[0m use std::time::Instant;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: constant `PROBE_TIMEOUT` is never used[0m
+  [1m[94m--> [0mbackend/src/emulator_discover.rs:35:7
+   [1m[94m|[0m
+[1m[94m35[0m [1m[94m|[0m const PROBE_TIMEOUT: Duration = Duration::from_secs(9);
+   [1m[94m|[0m       [1m[33m^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: function `push_unique` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_discover.rs:632:4
+    [1m[94m|[0m
+[1m[94m632[0m [1m[94m|[0m fn push_unique(
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `vendor_of_process` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_discover.rs:696:4
+    [1m[94m|[0m
+[1m[94m696[0m [1m[94m|[0m fn vendor_of_process(name: &str) -> Option<&'static str> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `vendor_of_display_name` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_discover.rs:748:4
+    [1m[94m|[0m
+[1m[94m748[0m [1m[94m|[0m fn vendor_of_display_name(name: &str) -> Option<&'static str> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `root_from_binary` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_discover.rs:817:4
+    [1m[94m|[0m
+[1m[94m817[0m [1m[94m|[0m fn root_from_binary(vendor: &str, binary: &Path) -> Option<PathBuf> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `probe_known_paths` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_discover.rs:1094:4
+     [1m[94m|[0m
+[1m[94m1094[0m [1m[94m|[0m fn probe_known_paths() -> Vec<(String, PathBuf, Option<PathBuf>, Option<u32>, String, String)> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `probe_traces` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_discover.rs:1184:4
+     [1m[94m|[0m
+[1m[94m1184[0m [1m[94m|[0m fn probe_traces() -> Vec<(String, PathBuf, Option<PathBuf>, Option<u32>, String, String)> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `root_from_trace` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_discover.rs:1226:4
+     [1m[94m|[0m
+[1m[94m1226[0m [1m[94m|[0m fn root_from_trace(vendor: &str, folder: &Path) -> Option<PathBuf> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `probe_drive_roots` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_discover.rs:1280:4
+     [1m[94m|[0m
+[1m[94m1280[0m [1m[94m|[0m fn probe_drive_roots() -> Vec<(String, PathBuf, Option<PathBuf>, Option<u32>, String, String)> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: constant `SCRCPY_BITRATE_BPS` is never used[0m
+  [1m[94m--> [0mbackend/src/emulator_host.rs:42:7
+   [1m[94m|[0m
+[1m[94m42[0m [1m[94m|[0m const SCRCPY_BITRATE_BPS: u32 = 80_000_000;
+   [1m[94m|[0m       [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `try_active_android_display_id` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_host.rs:1575:4
+     [1m[94m|[0m
+[1m[94m1575[0m [1m[94m|[0m fn try_active_android_display_id(adb: &PathBuf, serial: &str) -> Option<u32> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `active_android_display_id` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_host.rs:1579:4
+     [1m[94m|[0m
+[1m[94m1579[0m [1m[94m|[0m fn active_android_display_id(adb: &PathBuf, serial: &str) -> u32 {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `into_view` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:200:8
+    [1m[94m|[0m
+[1m[94m199[0m [1m[94m|[0m impl EmulatorRecord {
+    [1m[94m|[0m [1m[94m-------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m200[0m [1m[94m|[0m     fn into_view(self, state: &str) -> LocalEmulatorView {
+    [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `android_version_for_serial` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:229:4
+    [1m[94m|[0m
+[1m[94m229[0m [1m[94m|[0m fn android_version_for_serial(serial: &str) -> Option<String> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `format_vk_combo` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:258:4
+    [1m[94m|[0m
+[1m[94m258[0m [1m[94m|[0m fn format_vk_combo(modifiers: u32, vk: u32) -> String {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `read_ld_boss_key` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:294:4
+    [1m[94m|[0m
+[1m[94m294[0m [1m[94m|[0m fn read_ld_boss_key(base_dir: &Path, index: u32) -> String {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `read_mumu_boss_key` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:321:4
+    [1m[94m|[0m
+[1m[94m321[0m [1m[94m|[0m fn read_mumu_boss_key(base_dir: &Path, index: u32) -> String {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `valid_fps_value` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:347:4
+    [1m[94m|[0m
+[1m[94m347[0m [1m[94m|[0m fn valid_fps_value(v: &serde_json::Value) -> Option<u32> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `find_key_fps` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:361:4
+    [1m[94m|[0m
+[1m[94m361[0m [1m[94m|[0m fn find_key_fps(v: &serde_json::Value, key: &str) -> Option<u32> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `read_ld_fps` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:379:4
+    [1m[94m|[0m
+[1m[94m379[0m [1m[94m|[0m fn read_ld_fps(base_dir: &Path, index: u32) -> u32 {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `read_mumu_fps` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:397:4
+    [1m[94m|[0m
+[1m[94m397[0m [1m[94m|[0m fn read_mumu_fps(base_dir: &Path, index: u32) -> u32 {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `target_id_for_serial` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:431:4
+    [1m[94m|[0m
+[1m[94m431[0m [1m[94m|[0m fn target_id_for_serial(serial: &str) -> String {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `find_mumu_manager` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:704:4
+    [1m[94m|[0m
+[1m[94m704[0m [1m[94m|[0m fn find_mumu_manager() -> Option<PathBuf> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `find_ldconsole` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:766:4
+    [1m[94m|[0m
+[1m[94m766[0m [1m[94m|[0m fn find_ldconsole() -> Option<PathBuf> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `no_window_command` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:770:4
+    [1m[94m|[0m
+[1m[94m770[0m [1m[94m|[0m fn no_window_command(program: &Path) -> Command {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `decode_gbk` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:829:4
+    [1m[94m|[0m
+[1m[94m829[0m [1m[94m|[0m fn decode_gbk(bytes: &[u8]) -> String {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `run_capture_gbk` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:833:4
+    [1m[94m|[0m
+[1m[94m833[0m [1m[94m|[0m fn run_capture_gbk(program: &Path, args: &[&str]) -> Option<(bool, String, String)> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `run_capture_utf8` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:843:4
+    [1m[94m|[0m
+[1m[94m843[0m [1m[94m|[0m fn run_capture_utf8(program: &Path, args: &[&str]) -> Option<(bool, String, String)> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `adb_serial_is_online` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:857:4
+    [1m[94m|[0m
+[1m[94m857[0m [1m[94m|[0m fn adb_serial_is_online(adb: &Path, serial: &str) -> bool {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `scan_ldplayer` is never used[0m
+   [1m[94m--> [0mbackend/src/emulator_manager.rs:876:4
+    [1m[94m|[0m
+[1m[94m876[0m [1m[94m|[0m fn scan_ldplayer(console: &Path) -> Vec<EmulatorRecord> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `read_ld_config` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1187:4
+     [1m[94m|[0m
+[1m[94m1187[0m [1m[94m|[0m fn read_ld_config(base_dir: &Path, index: u32) -> Option<(u32, u32)> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `parse_mumu_indices` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1205:4
+     [1m[94m|[0m
+[1m[94m1205[0m [1m[94m|[0m fn parse_mumu_indices(raw: &str) -> Vec<u32> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `scan_mumu` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1218:4
+     [1m[94m|[0m
+[1m[94m1218[0m [1m[94m|[0m fn scan_mumu(manager: &Path) -> Vec<EmulatorRecord> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `find_child_pid_for_mumu` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1369:4
+     [1m[94m|[0m
+[1m[94m1369[0m [1m[94m|[0m fn find_child_pid_for_mumu(_index: u32) -> Option<u32> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `wait_child_with_timeout` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1388:4
+     [1m[94m|[0m
+[1m[94m1388[0m [1m[94m|[0m fn wait_child_with_timeout(cmd: &mut Command, timeout: Duration) -> Result<(), String> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `manager_in_install_dir` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1531:4
+     [1m[94m|[0m
+[1m[94m1531[0m [1m[94m|[0m fn manager_in_install_dir(dir: &Path) -> Option<PathBuf> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `select_mumu_manager` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1541:4
+     [1m[94m|[0m
+[1m[94m1541[0m [1m[94m|[0m fn select_mumu_manager(android_version: Option<&str>) -> Option<PathBuf> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `select_ldconsole` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1563:4
+     [1m[94m|[0m
+[1m[94m1563[0m [1m[94m|[0m fn select_ldconsole(android_version: Option<&str>) -> Option<PathBuf> {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `unique_instance_name` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1583:4
+     [1m[94m|[0m
+[1m[94m1583[0m [1m[94m|[0m fn unique_instance_name(requested: Option<&str>, vendor: &str) -> String {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `tcp_port_open` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1892:4
+     [1m[94m|[0m
+[1m[94m1892[0m [1m[94m|[0m fn tcp_port_open(port: u16) -> bool {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `first_non_empty` is never used[0m
+    [1m[94m--> [0mbackend/src/emulator_manager.rs:1897:4
+     [1m[94m|[0m
+[1m[94m1897[0m [1m[94m|[0m fn first_non_empty(parts: &[&str]) -> String {
+     [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m: `kuku-remote-backend` (lib) generated 43 warnings (run `cargo fix --lib -p kuku-remote-backend` to apply 2 suggestions)
+[1m[33mwarning[0m: `kuku-remote` (lib) generated 1 warning
+[1m[91merror[E0428][0m[1m: the name `helper_note_toggle` is defined multiple times[0m
+    [1m[94m--> [0msrc-tauri/src/emu_hidden.rs:1691:1
+     [1m[94m|[0m
+[1m[94m1686[0m [1m[94m|[0m pub(crate) fn helper_note_toggle() {
+     [1m[94m|[0m [1m[94m----------------------------------[0m [1m[94mprevious definition of the value `helper_note_toggle` here[0m
+[1m[94m...[0m
+[1m[94m1691[0m [1m[94m|[0m pub(crate) fn helper_note_toggle() {}
+     [1m[94m|[0m [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91m`helper_note_toggle` redefined here[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: `helper_note_toggle` must be defined only once in the value namespace of this module
+
+[1m[91merror[E0432][0m[1m: unresolved imports `platform_imp::canonical_boss_shortcut`, `platform_imp::default_boss_shortcut`[0m
+    [1m[94m--> [0msrc-tauri/src/boss_key.rs:1753:5
+     [1m[94m|[0m
+[1m[94m1753[0m [1m[94m|[0m     canonical_boss_shortcut, default_boss_shortcut, enter_boss_mode, exit_boss_mode,
+     [1m[94m|[0m     [1m[91m^^^^^^^^^^^^^^^^^^^^^^^[0m  [1m[91m^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mno `default_boss_shortcut` in `boss_key::platform_imp`[0m
+     [1m[94m|[0m     [1m[91m|[0m
+     [1m[94m|[0m     [1m[91mno `canonical_boss_shortcut` in `boss_key::platform_imp`[0m
+
+[1m[91merror[E0425][0m[1m: cannot find value `SWALLOW_LD_BOSS` in this scope[0m
+    [1m[94m--> [0msrc-tauri/src/emu_hidden.rs:1682:5
+     [1m[94m|[0m
+[1m[94m1682[0m [1m[94m|[0m     SWALLOW_LD_BOSS.store(ld, Ordering::Release);
+     [1m[94m|[0m     [1m[91m^^^^^^^^^^^^^^^[0m [1m[91mnot found in this scope[0m
+
+[1m[91merror[E0425][0m[1m: cannot find value `SWALLOW_MUMU_BOSS` in this scope[0m
+    [1m[94m--> [0msrc-tauri/src/emu_hidden.rs:1683:5
+     [1m[94m|[0m
+[1m[94m1683[0m [1m[94m|[0m     SWALLOW_MUMU_BOSS.store(mumu, Ordering::Release);
+     [1m[94m|[0m     [1m[91m^^^^^^^^^^^^^^^^^[0m [1m[91mnot found in this scope[0m
+
+[1m[91merror[E0425][0m[1m: cannot find value `SWALLOW_LD_BOSS` in this scope[0m
+    [1m[94m--> [0msrc-tauri/src/emu_hidden.rs:1696:9
+     [1m[94m|[0m
+[1m[94m1696[0m [1m[94m|[0m         SWALLOW_LD_BOSS.load(Ordering::Acquire),
+     [1m[94m|[0m         [1m[91m^^^^^^^^^^^^^^^[0m [1m[91mnot found in this scope[0m
+
+[1m[91merror[E0425][0m[1m: cannot find value `SWALLOW_MUMU_BOSS` in this scope[0m
+    [1m[94m--> [0msrc-tauri/src/emu_hidden.rs:1697:9
+     [1m[94m|[0m
+[1m[94m1697[0m [1m[94m|[0m         SWALLOW_MUMU_BOSS.load(Ordering::Acquire),
+     [1m[94m|[0m         [1m[91m^^^^^^^^^^^^^^^^^[0m [1m[91mnot found in this scope[0m
+
+[1m[91merror[E0433][0m[1m: cannot find module or crate `boss_guard` in this scope[0m
+    [1m[94m--> [0msrc-tauri/src/emu_hidden.rs:1687:5
+     [1m[94m|[0m
+[1m[94m1687[0m [1m[94m|[0m     boss_guard::note_toggle_now();
+     [1m[94m|[0m     [1m[91m^^^^^^^^^^[0m [1m[91muse of unresolved module or unlinked crate `boss_guard`[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: if you wanted to use a crate named `boss_guard`, use `cargo add boss_guard` to add it to your `Cargo.toml`
+
+[1mSome errors have detailed explanations: E0425, E0428, E0432, E0433.[0m
+[1mFor more information about an error, try `rustc --explain E0425`.[0m
+[1m[91merror[0m: could not compile `kuku-remote-app` (lib) due to 7 previous errors
