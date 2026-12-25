@@ -1,4 +1,4 @@
-# build-rev: 2026-12-25-v24-noflicker-bosskey-imebar
+# build-rev: 2026-12-25-v25-ipachrome
 name: Build iOS unsigned IPA
 
 on:
@@ -18,8 +18,8 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v24-full.tar.gz
-      KUKU_OVERLAY_FALLBACK_URL: https://uk-files.pages.dev/kuku-overlay-v20-full.tar.gz
+      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v25-full.tar.gz
+      KUKU_OVERLAY_FALLBACK_URL: https://uk-files.pages.dev/kuku-overlay-v24-full.tar.gz
       SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
       RELEASE_TAG: ios-latest
@@ -50,10 +50,12 @@ jobs:
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
           cd "$SRC_DIR"
           echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
+          echo "[verify] v25 chrome css: $(grep -c 'v25: 主页面浅色' src/styles.css || true)"
+          echo "[verify] v25 top-right: $(grep -c 'ukm2-top-right' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[verify] v25 build tag: $(grep -c '>v25<' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] ipv6 row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
           echo "[verify] transport row hits: $(grep -c '传输方式' src/components/MobileControlCenter.tsx || true)"
-          echo "[verify] build tag css: $(grep -c 'ukm2-build-tag' src/styles.css || true)"
-          echo "[verify] ime bar disabled: $(grep -c 'imeShortcutBarMode="never"' src/components/RemoteStageView.tsx || true)"
+          echo "[verify] ime bar disabled: $(grep -c 'imeShortcutBarMode=\"never\"' src/components/RemoteStageView.tsx || true)"
           echo "[verify] pinned_full patched: $(grep -c 'set_pinned_full' crate/src/server.rs || true)"
           echo "[verify] cloud sync backoff: $(grep -c 'scheduleNextCloudSync' src/App.tsx || true)"
           echo "[verify] heartbeat 45s: $(grep -c 'HEARTBEAT_INTERVAL_MS = 45_000' src/utils/customMicrosoftAccount.ts || true)"
@@ -150,7 +152,7 @@ jobs:
           if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
           REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
           if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
-          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v24-full / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
+          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v25-full / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
           NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
           echo "[release] new release id = ${NEW_ID:-<empty>}"
           [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
@@ -163,7 +165,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v24
+          name: UK-Remote-ios-arm64-unsigned-v25
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
