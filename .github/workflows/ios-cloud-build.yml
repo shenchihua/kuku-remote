@@ -1,4 +1,4 @@
-# build-rev: 2026-12-25-v25-ipachrome
+# build-rev: 2026-12-25-v25b-ipachrome-logs
 name: Build iOS unsigned IPA
 
 on:
@@ -39,7 +39,7 @@ jobs:
           for url in "$KUKU_OVERLAY_URL" "$KUKU_OVERLAY_FALLBACK_URL" https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz; do
             echo "Trying overlay: $url"
             rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
-            if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 900 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
+            if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 900 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url?v=$GITHUB_RUN_NUMBER" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
               downloaded=1
               echo "Overlay OK from: $url ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
               break
@@ -50,7 +50,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
           cd "$SRC_DIR"
           echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
-          echo "[verify] v25 chrome css: $(grep -c 'v25: 主页面浅色' src/styles.css || true)"
+          echo "[verify] v25 chrome css: $(grep -c 'v25' src/styles.css || true)"
           echo "[verify] v25 top-right: $(grep -c 'ukm2-top-right' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] v25 build tag: $(grep -c '>v25<' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] ipv6 row hits: $(grep -c 'IPv6 直连地址' src/components/MobileControlCenter.tsx || true)"
@@ -115,7 +115,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-intel-v20
+          key: ios-arm64-cloud-intel-v25
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -123,17 +123,63 @@ jobs:
           set -euo pipefail
           pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
           pnpm run build
-          grep -ro "ukm2-build-tag" dist/ | head -3 || true
+          ls -la dist | head -20
 
       - name: Build iOS arm64 static library and unsigned IPA
         working-directory: ${{ runner.temp }}/kuku-remote
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p out
-          cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol 2>&1 | tail -60
-          bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa
+          LOG="$RUNNER_TEMP/build-step.log"
+          : > "$LOG"
+          echo "=== cargo build ===" >> "$LOG"
+          cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol >> "$LOG" 2>&1
+          rc=$?
+          echo "=== cargo rc=$rc ===" >> "$LOG"
+          if [ $rc -ne 0 ]; then
+            echo "CARGO_FAILED rc=$rc"; tail -n 100 "$LOG"; exit $rc
+          fi
+          echo "=== package-ios-ipa ===" >> "$LOG"
+          bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa >> "$LOG" 2>&1
+          rc=$?
+          echo "=== package rc=$rc ===" >> "$LOG"
+          if [ $rc -ne 0 ]; then
+            echo "PACKAGE_FAILED rc=$rc"; tail -n 100 "$LOG"; exit $rc
+          fi
           shasum -a 256 out/UK-Remote-ios-arm64-unsigned.ipa > out/UK-Remote-ios-arm64-unsigned.ipa.sha256
           ls -lh out/
+
+      - name: Report failure log to repo
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          LOGF="$RUNNER_TEMP/build-step.log"
+          [ -s "$LOGF" ] || exit 0
+          python3 - "$REPO" "$GH_TOKEN" "$LOGF" <<'PY'
+          import sys, json, base64, urllib.request, urllib.error
+          repo, token, path = sys.argv[1], sys.argv[2], sys.argv[3]
+          data = open(path, 'rb').read()[-120000:].decode('utf-8', 'replace')
+          url = f"https://api.github.com/repos/{repo}/contents/build-logs/ios-latest.txt"
+          def req(method, u, body=None):
+              r = urllib.request.Request(u, method=method, data=json.dumps(body).encode() if body else None,
+                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "ci"})
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as resp:
+                      return json.loads(resp.read().decode() or "{}")
+              except urllib.error.HTTPError as e:
+                  if e.code == 404:
+                      return {}
+                  raise
+          cur = req("GET", url)
+          body = {"message": "ci: record failing build log", "content": base64.b64encode(data.encode()).decode(), "branch": "main"}
+          if cur.get("sha"):
+              body["sha"] = cur["sha"]
+          req("PUT", url, body)
+          print("failure log written to build-logs/ios-latest.txt")
+          PY
 
       - name: Publish IPA to GitHub Release
         working-directory: ${{ runner.temp }}/kuku-remote
