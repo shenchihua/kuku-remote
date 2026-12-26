@@ -1,4 +1,4 @@
-# build-rev: 2026-12-26-v28b-ipa
+# build-rev: 2026-12-26-v29-ipa
 name: Build iOS unsigned IPA
 
 on:
@@ -51,7 +51,7 @@ jobs:
           cd "$SRC_DIR"
           echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
           echo "[verify] hud css: $(grep -c 'uk-net-hud-list' src/styles.css || true)"
-          echo "[verify] app version label: $(grep -c 'Build v27' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[verify] app version label: $(grep -c 'Build v29' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] ios stub helper_note_toggle: $(grep -c 'not(target_os = \"windows\")' src-tauri/src/emu_hidden.rs || true)"
           echo "[verify] mobile canonical stub: $(grep -c 'pub fn canonical_boss_shortcut' src-tauri/src/boss_key.rs || true)"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
@@ -116,11 +116,11 @@ jobs:
         working-directory: ${{ runner.temp }}/kuku-remote
         run: |
           set -euo pipefail
-          echo "[build] v27 label before pnpm build: $(grep -c 'Build v27' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[build] v29 label before pnpm build: $(grep -c 'Build v29' src/components/UkMobileHomeV2.tsx || true)"
           pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
           pnpm run build
           ls -la dist | head -20
-          grep -R -l 'Build v27' dist/assets 2>/dev/null | head -5 || true
+          grep -R -l 'Build v29' dist/assets 2>/dev/null | head -5 || true
 
       - name: Build iOS arm64 static library and unsigned IPA
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -194,8 +194,8 @@ jobs:
           OLD_ID=$(curl -s -H "$AUTH" "$API/releases/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))' 2>/dev/null || true)
           if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
           REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
-          if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
-          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v27-full / visible tag v27 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
+          if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/ref/tags/$TAG" || true; fi
+          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v27-full / visible tag v29 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
           NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
           echo "[release] new release id = ${NEW_ID:-<empty>}"
           [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
