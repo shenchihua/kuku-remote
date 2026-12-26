@@ -18,9 +18,7 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v27-full.tar.gz
-      KUKU_OVERLAY_FALLBACK_URL: https://uk-files.pages.dev/kuku-overlay-v25-full.tar.gz
-      SCRCPY_SERVER_URL: https://aka.doubaocdn.com/s/yLY49L4Cmi
+      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v28-full.tar.gz
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
       RELEASE_TAG: ios-latest
     steps:
@@ -36,7 +34,7 @@ jobs:
           for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
           git -C "$SRC_DIR" checkout --detach FETCH_HEAD
           downloaded=0
-          for url in "$KUKU_OVERLAY_URL" "$KUKU_OVERLAY_FALLBACK_URL" https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz; do
+          for url in "$KUKU_OVERLAY_URL" https://uk-files.pages.dev/kuku-overlay-v27-full.tar.gz https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz; do
             echo "Trying overlay: $url"
             rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
             if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 900 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url?v=$GITHUB_RUN_NUMBER" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
@@ -50,19 +48,20 @@ jobs:
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
           cd "$SRC_DIR"
           echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
-          echo "[verify] hud css: $(grep -c 'uk-net-hud-list' src/styles.css || true)"
-          echo "[verify] app version label: $(grep -c 'Build v29' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[verify] native backend marker: $(grep -c 'No ADB or scrcpy probing is performed' backend/src/emulator_manager.rs || true)"
+          echo "[verify] app version label v30: $(grep -c 'Build v30' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] assist icon: $(test -f src/components/RemoteAssistIcon.tsx && echo 1 || echo 0)"
           echo "[verify] ios stub helper_note_toggle: $(grep -c 'not(target_os = \"windows\")' src-tauri/src/emu_hidden.rs || true)"
           echo "[verify] mobile canonical stub: $(grep -c 'pub fn canonical_boss_shortcut' src-tauri/src/boss_key.rs || true)"
+          echo "[verify] scrcpy server resource absent: $(test ! -e backend/resources/scrcpy-server-v5.1 && echo 1 || echo 0)"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
 
-      - name: Prepare vendored crates and scrcpy resource
+      - name: Prepare vendored crates
         run: |
           set -euo pipefail
           trap 'rc=$?; echo "::error::STEP3_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
           cd "$SRC_DIR"
-          mkdir -p vendor backend/resources
+          mkdir -p vendor
 
           fetch_vendor() {
             local dir="$1" url="$2" sha="$3"
@@ -87,15 +86,6 @@ jobs:
           fetch_vendor vendor/kuku-apk https://github.com/kukuvm/kuku-apk.git eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d
           fetch_vendor vendor/cpui https://github.com/DEEIX-AI/cpui.git c226de1988683fc61b17eb7cc11edf9f394e08c5
 
-          SCRCPY="backend/resources/scrcpy-server-v5.1"
-          if [ -s "$SCRCPY" ]; then
-            echo "[scrcpy] bundled in overlay ($(wc -c < "$SCRCPY") bytes), skip download"
-          else
-            echo "[scrcpy] not bundled, downloading from $SCRCPY_SERVER_URL"
-            curl -fL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 20 -o "$SCRCPY" "$SCRCPY_SERVER_URL" \
-              || { echo "::error::scrcpy download failed and no bundled copy"; exit 1; }
-          fi
-
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -111,17 +101,17 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-intel-v27
+          key: ios-arm64-cloud-intel-v30
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
         run: |
           set -euo pipefail
-          echo "[build] v29 label before pnpm build: $(grep -c 'Build v29' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[build] v30 label before pnpm build: $(grep -c 'Build v30' src/components/UkMobileHomeV2.tsx || true)"
           pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
           pnpm run build
           ls -la dist | head -20
-          grep -R -l 'Build v29' dist/assets 2>/dev/null | head -5 || true
+          grep -R -l 'Build v30' dist/assets 2>/dev/null | head -5 || true
 
       - name: Build iOS arm64 static library and unsigned IPA
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -196,7 +186,7 @@ jobs:
           if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
           REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
           if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
-          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v27-full / visible tag v29 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
+          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v28-full / visible tag v30 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
           NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
           echo "[release] new release id = ${NEW_ID:-<empty>}"
           [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
@@ -209,7 +199,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v27
+          name: UK-Remote-ios-arm64-unsigned-v30
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
