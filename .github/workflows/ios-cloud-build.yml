@@ -1,4 +1,4 @@
-# build-rev: 2026-12-26-v28-ipa
+# build-rev: 2026-12-26-v28b-ipa
 name: Build iOS unsigned IPA
 
 on:
