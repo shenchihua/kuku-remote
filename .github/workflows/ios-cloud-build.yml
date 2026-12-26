@@ -1,4 +1,4 @@
-# build-rev: 2026-12-26-v27-ipa
+# build-rev: 2026-12-26-v28-ipa
 name: Build iOS unsigned IPA
 
 on:
@@ -50,8 +50,8 @@ jobs:
           tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
           cd "$SRC_DIR"
           echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
-          echo "[verify] v27 hud css: $(grep -c 'uk-net-hud-list' src/styles.css || true)"
-          echo "[verify] v27 app version label: $(grep -c 'Build v27' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[verify] hud css: $(grep -c 'uk-net-hud-list' src/styles.css || true)"
+          echo "[verify] app version label: $(grep -c 'Build v27' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] ios stub helper_note_toggle: $(grep -c 'not(target_os = \"windows\")' src-tauri/src/emu_hidden.rs || true)"
           echo "[verify] mobile canonical stub: $(grep -c 'pub fn canonical_boss_shortcut' src-tauri/src/boss_key.rs || true)"
           echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
