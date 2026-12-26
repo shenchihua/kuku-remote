@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v33-ipa
+# build-rev: 2026-12-27-v33-arm-ipa
 name: Build iOS unsigned IPA
 
 on:
@@ -14,7 +14,7 @@ permissions:
 jobs:
   build-ios:
     name: iOS / iPadOS arm64 unsigned IPA
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
@@ -103,7 +103,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-intel-v33
+          key: ios-arm64-cloud-arm-v33
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
