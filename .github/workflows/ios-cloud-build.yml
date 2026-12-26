@@ -1,4 +1,4 @@
-# build-rev: 2026-12-26-v31-ipa
+# build-rev: 2026-12-26-v32-ipa
 name: Build iOS unsigned IPA
 
 on:
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 120
     env:
       KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v29-full.tar.gz
+      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v32-full.tar.gz
       IPHONEOS_DEPLOYMENT_TARGET: "14.0"
       RELEASE_TAG: ios-latest
     steps:
@@ -49,7 +49,7 @@ jobs:
           cd "$SRC_DIR"
           echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
           echo "[verify] native backend marker: $(grep -c 'No ADB or scrcpy probing is performed' backend/src/emulator_manager.rs || true)"
-          echo "[verify] app version label v31: $(grep -c 'Build v31' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[verify] app version label v32: $(grep -c 'Build v32' src/components/UkMobileHomeV2.tsx || true)"
           echo "[verify] assist icon: $(test -f src/components/RemoteAssistIcon.tsx && echo 1 || echo 0)"
           echo "[verify] ios stub helper_note_toggle: $(grep -c 'not(target_os = \"windows\")' src-tauri/src/emu_hidden.rs || true)"
           echo "[verify] mobile canonical stub: $(grep -c 'pub fn canonical_boss_shortcut' src-tauri/src/boss_key.rs || true)"
@@ -103,17 +103,17 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-intel-v31
+          key: ios-arm64-cloud-intel-v32
 
       - name: Build frontend
         working-directory: ${{ runner.temp }}/kuku-remote
         run: |
           set -euo pipefail
-          echo "[build] v31 label before pnpm build: $(grep -c 'Build v31' src/components/UkMobileHomeV2.tsx || true)"
+          echo "[build] v32 label before pnpm build: $(grep -c 'Build v32' src/components/UkMobileHomeV2.tsx || true)"
           pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
           pnpm run build
           ls -la dist | head -20
-          grep -R -l 'Build v31' dist/assets 2>/dev/null | head -5 || true
+          grep -R -l 'Build v32' dist/assets 2>/dev/null | head -5 || true
 
       - name: Build iOS arm64 static library and unsigned IPA
         working-directory: ${{ runner.temp }}/kuku-remote
@@ -188,7 +188,7 @@ jobs:
           if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
           REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
           if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
-          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v29-full / visible tag v31 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
+          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v32-full / visible tag v32 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
           NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
           echo "[release] new release id = ${NEW_ID:-<empty>}"
           [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
@@ -201,7 +201,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v31
+          name: UK-Remote-ios-arm64-unsigned-v32
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
