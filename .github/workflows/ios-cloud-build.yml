@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v38-arm-ipa
+# build-rev: 2026-12-27-v38b-arm-ipa-statusbar
 name: Build iOS unsigned IPA
 
 on:
@@ -10,6 +10,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: ios-cloud-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-ios:
