@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v40e-chiss-and-hooks-r2
+# build-rev: 2026-12-27-v40f-brand-icon
 name: Build iOS unsigned IPA
 
 on:
