@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v37-arm-ipa
+# build-rev: 2026-12-27-v38-arm-ipa
 name: Build iOS unsigned IPA
 
 on:
@@ -17,191 +17,32 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 120
     env:
-      KUKU_UPSTREAM_COMMIT: 09953d187f82e618bf8ba7b436b38e358f8bd4da
-      KUKU_OVERLAY_URL: https://uk-files.pages.dev/kuku-overlay-v37-full.tar.gz
-      IPHONEOS_DEPLOYMENT_TARGET: "14.0"
-      RELEASE_TAG: ios-latest
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
     steps:
-      - name: Download KuKu Remote source and overlay
-        run: |
-          set -euo pipefail
-          trap 'rc=$?; echo "::error::STEP2_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
-          SRC_DIR="$RUNNER_TEMP/kuku-remote"
-          rm -rf "$SRC_DIR"
-          mkdir -p "$SRC_DIR"
-          git -C "$SRC_DIR" init
-          git -C "$SRC_DIR" remote add origin https://github.com/kukuvm/kuku-remote.git
-          for i in 1 2 3 4; do git -C "$SRC_DIR" fetch --depth 1 origin "$KUKU_UPSTREAM_COMMIT" && break || sleep 4; done
-          git -C "$SRC_DIR" checkout --detach FETCH_HEAD
-          downloaded=0
-          for url in "$KUKU_OVERLAY_URL" https://uk-files.pages.dev/kuku-overlay-v27-full.tar.gz https://api.chiss.vip/downloads/kuku-overlay-v18.tar.gz; do
-            echo "Trying overlay: $url"
-            rm -f "$RUNNER_TEMP/kuku-overlay.tar.gz"
-            if curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 20 --max-time 900 -o "$RUNNER_TEMP/kuku-overlay.tar.gz" "$url?v=$GITHUB_RUN_NUMBER" && tar -tzf "$RUNNER_TEMP/kuku-overlay.tar.gz" >/dev/null 2>&1; then
-              downloaded=1
-              echo "Overlay OK from: $url ($(wc -c < "$RUNNER_TEMP/kuku-overlay.tar.gz") bytes)"
-              break
-            fi
-            echo "::warning::overlay download failed from $url"
-          done
-          [ "$downloaded" = "1" ] || { echo "::error::all overlay URLs failed"; exit 1; }
-          tar -xzf "$RUNNER_TEMP/kuku-overlay.tar.gz" -C "$SRC_DIR"
-          cd "$SRC_DIR"
-          echo "[verify] vendor dirs: $(ls -1 vendor 2>/dev/null | tr '\n' ' ')"
-          echo "[verify] native backend marker: $(grep -c 'No ADB or scrcpy probing is performed' backend/src/emulator_manager.rs || true)"
-          echo "[verify] app version label v37: $(grep -c 'Build v37' src/components/UkMobileHomeV2.tsx || true)"
-          echo "[verify] assist icon: $(test -f src/components/RemoteAssistIcon.tsx && echo 1 || echo 0)"
-          echo "[verify] ios stub helper_note_toggle: $(grep -c 'not(target_os = \\"windows\\")' src-tauri/src/emu_hidden.rs || true)"
-          echo "[verify] mobile canonical stub: $(grep -c 'pub fn canonical_boss_shortcut' src-tauri/src/boss_key.rs || true)"
-          echo "[verify] scrcpy server resource absent: $(test ! -e backend/resources/scrcpy-server-v5.1 && echo 1 || echo 0)"
-          echo "[verify] landscape hud clock: $(grep -c 'uk-net-clock' src/components/RemoteStageView.tsx || true)"
-          echo "[verify] ios status bar hook: $(grep -c 'kuku_update_status_bar_visibility' src-tauri/gen/apple/Sources/kuku-remote-app/main.mm || true)"
-          echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
-
-      - name: Prepare vendored crates
-        run: |
-          set -euo pipefail
-          trap 'rc=$?; echo "::error::STEP3_FAILED rc=$rc cmd=$BASH_COMMAND"' ERR
-          cd "$SRC_DIR"
-          mkdir -p vendor
-
-          fetch_vendor() {
-            local dir="$1" url="$2" sha="$3"
-            if [ -d "$dir/.git" ] && git -C "$dir" rev-parse --verify "$sha^{commit}" >/dev/null 2>&1; then
-              echo "[vendor] $dir already at $sha, skip"
-              return 0
-            fi
-            if [ -d "$dir" ] && [ -z "$(ls -A "$dir" 2>/dev/null)" ]; then rm -rf "$dir"; fi
-            if [ -d "$dir" ] && [ ! -d "$dir/.git" ] && [ -n "$(ls -A "$dir" 2>/dev/null)" ]; then
-              echo "[vendor] $dir shipped inside overlay, keep as-is"
-              return 0
-            fi
-            rm -rf "$dir"
-            mkdir -p "$dir"
-            git init "$dir"
-            git -C "$dir" remote add origin "$url" 2>/dev/null || git -C "$dir" remote set-url origin "$url"
-            for i in 1 2 3 4; do git -C "$dir" fetch --depth 1 origin "$sha" && break || sleep 4; done
-            git -C "$dir" checkout --detach FETCH_HEAD
-          }
-
-          fetch_vendor vendor/kuku-core https://github.com/kukuvm/kuku-core.git e339396054690690e68e4c3e34ddb44daf6ebe33
-          fetch_vendor vendor/kuku-apk https://github.com/kukuvm/kuku-apk.git eaf91eeb7bf71a04784ba81ae07b47fcabc1c82d
-          fetch_vendor vendor/cpui https://github.com/DEEIX-AI/cpui.git c226de1988683fc61b17eb7cc11edf9f394e08c5
-
       - uses: pnpm/action-setup@v4
         with:
           version: 10
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
-
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-arm-v37
-
-      - name: Build frontend
-        working-directory: ${{ runner.temp }}/kuku-remote
+          key: ios-arm64-cloud-arm-v38
+      - name: Build iOS unsigned IPA
         run: |
           set -euo pipefail
-          echo "[build] v37 label before pnpm build: $(grep -c 'Build v37' src/components/UkMobileHomeV2.tsx || true)"
-          pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
-          pnpm run build
-          ls -la dist | head -20
-          grep -R -l 'Build v37' dist/assets 2>/dev/null | head -5 || true
-
-      - name: Build iOS arm64 static library and unsigned IPA
-        working-directory: ${{ runner.temp }}/kuku-remote
-        run: |
-          set -uo pipefail
-          mkdir -p out
-          LOG="$RUNNER_TEMP/build-step.log"
-          : > "$LOG"
-          echo "=== cargo build ===" >> "$LOG"
-          cargo build --release --target aarch64-apple-ios --lib -p kuku-remote-app --features tauri/custom-protocol >> "$LOG" 2>&1
-          rc=$?
-          echo "=== cargo rc=$rc ===" >> "$LOG"
-          if [ $rc -ne 0 ]; then
-            echo "CARGO_FAILED rc=$rc"; tail -n 100 "$LOG"; exit $rc
-          fi
-          echo "=== package-ios-ipa ===" >> "$LOG"
-          bash scripts/package-ios-ipa.sh out/UK-Remote-ios-arm64-unsigned.ipa >> "$LOG" 2>&1
-          rc=$?
-          echo "=== package rc=$rc ===" >> "$LOG"
-          if [ $rc -ne 0 ]; then
-            echo "PACKAGE_FAILED rc=$rc"; tail -n 100 "$LOG"; exit $rc
-          fi
-          shasum -a 256 out/UK-Remote-ios-arm64-unsigned.ipa > out/UK-Remote-ios-arm64-unsigned.ipa.sha256
-          ls -lh out/
-
-      - name: Report failure log to repo
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -uo pipefail
-          LOGF="$RUNNER_TEMP/build-step.log"
-          [ -s "$LOGF" ] || exit 0
-          python3 - "$REPO" "$GH_TOKEN" "$LOGF" <<'PY'
-          import sys, json, base64, urllib.request, urllib.error
-          repo, token, path = sys.argv[1], sys.argv[2], sys.argv[3]
-          data = open(path, 'rb').read()[-120000:].decode('utf-8', 'replace')
-          url = f"https://api.github.com/repos/{repo}/contents/build-logs/ios-latest.txt"
-          def req(method, u, body=None):
-              r = urllib.request.Request(u, method=method, data=json.dumps(body).encode() if body else None,
-                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "ci"})
-              try:
-                  with urllib.request.urlopen(r, timeout=30) as resp:
-                      return json.loads(resp.read().decode() or "{}")
-              except urllib.error.HTTPError as e:
-                  if e.code == 404:
-                      return {}
-                  raise
-          cur = req("GET", url)
-          body = {"message": "ci: record failing build log", "content": base64.b64encode(data.encode()).decode(), "branch": "main"}
-          if cur.get("sha"):
-              body["sha"] = cur["sha"]
-          req("PUT", url, body)
-          print("failure log written to build-logs/ios-latest.txt")
-          PY
-
-      - name: Publish IPA to GitHub Release
-        working-directory: ${{ runner.temp }}/kuku-remote
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          IPA=out/UK-Remote-ios-arm64-unsigned.ipa
-          SHA=out/UK-Remote-ios-arm64-unsigned.ipa.sha256
-          TAG="$RELEASE_TAG"
-          API="https://api.github.com/repos/$REPO"
-          AUTH="Authorization: Bearer $GH_TOKEN"
-          echo "[release] cleaning old release/tag if present"
-          OLD_ID=$(curl -s -H "$AUTH" "$API/releases/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))' 2>/dev/null || true)
-          if [ -n "${OLD_ID:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/releases/$OLD_ID" || true; fi
-          REF_SHA=$(curl -s -H "$AUTH" "$API/git/ref/tags/$TAG" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("object",{}).get("sha",""))' 2>/dev/null || true)
-          if [ -n "${REF_SHA:-}" ]; then curl -s -X DELETE -H "$AUTH" "$API/git/refs/tags/$TAG" || true; fi
-          BODY=$(printf '{"tag_name":"%s","name":"UK Remote iOS unsigned (latest)","body":"cloud build %s / overlay v37-full / visible tag v37 / run %s"}' "$TAG" "$(date -u +%Y%m%dT%H%M%SZ)" "$GITHUB_RUN_NUMBER")
-          NEW_ID=$(curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" -d "$BODY" "$API/releases" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id",""))')
-          echo "[release] new release id = ${NEW_ID:-<empty>}"
-          [ -n "${NEW_ID:-}" ] || { echo "::error::release create failed"; exit 1; }
-          code1=$(curl -sS -X POST -H "$AUTH" -H "Content-Type: application/octet-stream" --data-binary @"$IPA" "https://uploads.github.com/repos/$REPO/releases/$NEW_ID/assets?name=UK-Remote-ios-arm64-unsigned.ipa" -o /dev/null -w '%{http_code}')
-          echo "[release] upload ipa http=$code1"
-          code2=$(curl -sS -X POST -H "$AUTH" -H "Content-Type: text/plain" --data-binary @"$SHA" "https://uploads.github.com/repos/$REPO/releases/$NEW_ID/assets?name=UK-Remote-ios-arm64-unsigned.ipa.sha256" -o /dev/null -w '%{http_code}')
-          echo "[release] upload sha http=$code2"
-          [ "$code1" = "201" ] || { echo "::error::ipa asset upload failed http=$code1"; exit 1; }
-          echo "https://github.com/$REPO/releases/download/$TAG/UK-Remote-ios-arm64-unsigned.ipa"
-
+          curl -fL --retry 5 --retry-all-errors --retry-delay 5 \
+            "https://uk-files.pages.dev/uk-ios-build-v38.sh?v=$GITHUB_RUN_NUMBER" \
+            -o "$RUNNER_TEMP/uk-ios-build.sh"
+          bash "$RUNNER_TEMP/uk-ios-build.sh"
       - uses: actions/upload-artifact@v4
         with:
-          name: UK-Remote-ios-arm64-unsigned-v37
+          name: UK-Remote-ios-arm64-unsigned-v38
           path: |
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/UK-Remote-ios-arm64-unsigned.ipa.sha256
