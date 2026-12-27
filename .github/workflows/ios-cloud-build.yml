@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v40d-chiss-login
+# build-rev: 2026-12-27-v40e-chiss-and-hooks
 name: Build iOS unsigned IPA
 
 on:
