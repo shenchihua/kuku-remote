@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v40b-yuanyou-ukvm-clean
+# build-rev: 2026-12-27-v40c-yuanyou-full-clean
 name: Build iOS unsigned IPA
 
 on:
