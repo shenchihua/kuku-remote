@@ -1,4 +1,4 @@
-# build-rev: 2026-12-27-v40f-brand-icon
+# build-rev: 2026-12-27-v40g-esa-switch
 name: Build iOS unsigned IPA
 
 on:
@@ -36,7 +36,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-arm-v40
+          key: ios-arm64-cloud-arm-v40g
       - name: Build iOS unsigned IPA
         run: |
           set -euo pipefail
@@ -46,7 +46,7 @@ jobs:
           bash "$RUNNER_TEMP/uk-ios-build.sh"
       - uses: actions/upload-artifact@v4
         with:
-          name: Yuanyou-Remote-ios-arm64-unsigned-v40
+          name: Yuanyou-Remote-ios-arm64-unsigned-v40g
           path: |
             ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa.sha256
