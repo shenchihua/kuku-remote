@@ -1,4 +1,4 @@
-# build-rev: 2026-12-28-v43-landscape-unlock-mute
+# build-rev: 2026-12-28-v45-hud-wall-ime
 name: Build iOS unsigned IPA
 
 on:
@@ -36,17 +36,17 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-arm-v43
+          key: ios-arm64-cloud-arm-v45
       - name: Build iOS unsigned IPA
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-all-errors --retry-delay 5 \
-            "https://uk-files.pages.dev/uk-ios-build-v43.sh?v=$GITHUB_RUN_NUMBER" \
+            "https://uk-files.pages.dev/uk-ios-build-v45.sh?v=$GITHUB_RUN_NUMBER" \
             -o "$RUNNER_TEMP/uk-ios-build.sh"
           bash "$RUNNER_TEMP/uk-ios-build.sh"
       - uses: actions/upload-artifact@v4
         with:
-          name: Yuanyou-Remote-ios-arm64-unsigned-v43
+          name: Yuanyou-Remote-ios-arm64-unsigned-v45
           path: |
             ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa.sha256
