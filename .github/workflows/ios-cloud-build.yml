@@ -1,4 +1,4 @@
-# build-rev: 2026-12-28-v45b-ime-fix
+# build-rev: 2026-12-28-v45c-ime-fix
 name: Build iOS unsigned IPA
 
 on:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build-ios:
     name: iOS / iPadOS arm64 unsigned IPA
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
