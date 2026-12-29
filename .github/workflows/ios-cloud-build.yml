@@ -1,4 +1,4 @@
-# build-rev: 2026-12-29-v48h-runner14
+# build-rev: 2026-12-29-v49a-runner14
 name: Build iOS unsigned IPA
 
 on:
@@ -42,12 +42,12 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-${{ matrix.os }}-v48
+          key: ios-arm64-${{ matrix.os }}-v49
       - name: Build iOS unsigned IPA
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-all-errors --retry-delay 5 \
-            "https://uk-files.pages.dev/uk-ios-build-v48.sh?v=$GITHUB_RUN_NUMBER" \
+            "https://uk-files.pages.dev/uk-ios-build-v49.sh?v=$GITHUB_RUN_NUMBER" \
             -o "$RUNNER_TEMP/uk-ios-build.sh"
           bash "$RUNNER_TEMP/uk-ios-build.sh"
       - name: Report build failure log
@@ -60,9 +60,9 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: Yuanyou-Remote-ios-arm64-unsigned-v48-${{ matrix.os }}
+          name: Yuanyou-Remote-ios-arm64-unsigned-v49-${{ matrix.os }}
           path: |
             ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa
             ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa.sha256
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 30
