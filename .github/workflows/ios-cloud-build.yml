@@ -1,4 +1,4 @@
-# build-rev: 2026-12-29-v50c
+# build-rev: 2026-12-29-v50d
 name: Build iOS unsigned IPA
 
 on:
@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-26, macos-15]
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
