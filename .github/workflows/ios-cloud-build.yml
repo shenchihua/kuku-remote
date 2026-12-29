@@ -1,4 +1,4 @@
-# build-rev: 2026-12-28-v45d-ime-fix
+# build-rev: 2026-12-29-v45e-ime-fix
 name: Build iOS unsigned IPA
 
 on:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build-ios:
     name: iOS / iPadOS arm64 unsigned IPA
-    runs-on: macos-15-intel
+    runs-on: macos-14
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -36,7 +36,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: "${{ runner.temp }}/kuku-remote -> target"
-          key: ios-arm64-cloud-x64host-v45
+          key: ios-arm64-cloud-m14-v45
       - name: Build iOS unsigned IPA
         run: |
           set -euo pipefail
