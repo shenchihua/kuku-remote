@@ -1,0 +1,63 @@
+# build-rev: 2026-12-29-v45i-ios26-sdk-m15intel
+name: Build iOS unsigned IPA (macOS 15 Intel fallback)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ios-cloud-build-m15-intel.yml"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ios-build-m15-intel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: iOS / iPadOS arm64 unsigned IPA (macos-15-intel)
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "${{ runner.temp }}/kuku-remote -> target"
+          key: ios-arm64-cloud-arm-v45-m15intel
+      - name: Build iOS unsigned IPA
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 5 \
+            "https://uk-files.pages.dev/uk-ios-build-v45b.sh?v=$GITHUB_RUN_NUMBER" \
+            -o "$RUNNER_TEMP/uk-ios-build.sh"
+          bash "$RUNNER_TEMP/uk-ios-build.sh"
+      - name: Report build failure log
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/build-step.log" ]; then
+            tail -n 300 "$RUNNER_TEMP/build-step.log" > "$RUNNER_TEMP/build-tail.log"
+            { echo "run_id: $GITHUB_RUN_ID"; echo "run_url: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo '```'; cat "$RUNNER_TEMP/build-tail.log"; echo '```'; } > "$RUNNER_TEMP/issue-body.md"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "iOS build failure log m15intel $GITHUB_RUN_ID" --body-file "$RUNNER_TEMP/issue-body.md" || true
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yuanyou-Remote-ios-arm64-unsigned-v45-m15intel
+          path: |
+            ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa
+            ${{ runner.temp }}/kuku-remote/out/Yuanyou-Remote-ios-arm64-unsigned.ipa.sha256
+          if-no-files-found: error
+          retention-days: 30
