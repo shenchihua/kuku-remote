@@ -1,4 +1,4 @@
-# build-rev: 2026-12-29-v47-ios26-sdk
+# build-rev: 2026-12-29-v47b-ios26-sdk
 name: Build iOS unsigned IPA
 
 on:
